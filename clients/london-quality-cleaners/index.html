@@ -102,6 +102,25 @@ h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:14px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc-main{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.svc-photo{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.svc-photo:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.svc-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.svc-photo .b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.svc-photo h3{font-family:Inter,sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:0;margin-bottom:7px}
+.svc-photo p{color:var(--mut);font-size:.94rem;flex:1}
+.svc-photo a{margin-top:14px;font-weight:700;font-size:.9rem;color:var(--teal);text-decoration:none}
+.svc-photo a:hover{text-decoration:underline}
+.svc.rest{grid-template-columns:repeat(5,1fr)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px}
+.gal .g{padding:0;border:0;border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:var(--line)}
+.gal .g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gal .g:hover img{transform:scale(1.04)}
+.gal .g1{grid-column:span 2;grid-row:span 2}
+#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:90vh}
+#lb::backdrop{background:rgba(10,15,30,.86)}
+#lb img{max-width:94vw;max-height:88vh;display:block;border-radius:10px}
+#lb .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
 .svc-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column}
 .svc-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D3CBBE}
 .svc-card .ic{width:50px;height:50px;border-radius:14px;background:var(--tealbg);display:flex;align-items:center;justify-content:center;font-size:1.45rem;margin-bottom:16px}
@@ -181,6 +200,9 @@ footer .brand b{color:#fff}
 @media(max-width:1000px){
  .hero-grid,.book,.areas-grid,.visit{grid-template-columns:1fr}
  .svc{grid-template-columns:1fr 1fr}
+ .svc.rest{grid-template-columns:repeat(3,1fr)}
+ .svc-main{grid-template-columns:1fr 1fr 1fr;gap:12px}
+ .gal{grid-template-columns:repeat(3,1fr);grid-auto-rows:170px}
  .trust-grid{grid-template-columns:1fr 1fr}
  .trust-item:nth-child(2){border-right:0}.trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
  nav.main{display:none}
@@ -196,6 +218,10 @@ footer .brand b{color:#fff}
  .cta-row .btn{width:100%}
  section.s{padding:64px 0}
  .svc,.steps{grid-template-columns:1fr}
+ .svc.rest{grid-template-columns:1fr 1fr}
+ .svc-main{grid-template-columns:1fr}
+ .svc-photo img{aspect-ratio:16/10}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:140px;gap:8px}
  .trust-item{padding:16px 12px}
  .book{padding:28px 18px;border-radius:22px}
  .form{grid-template-columns:1fr;padding:20px}
@@ -221,7 +247,7 @@ footer .brand b{color:#fff}
     <svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#14213D"/><path d="M21 9.5a3 3 0 0 1 3 3c0 1.3-.9 2-1.8 2.6-.7.5-1.2.9-1.2 1.6v.8l10.2 6.3c1.5.9.8 3.2-.9 3.2H11.7c-1.7 0-2.4-2.3-.9-3.2L21 17.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="31.5" r="1.6" fill="#5EEAD4"/></svg>
     <span><b>London Quality Cleaners</b><small>Dry cleaning &amp; tailoring</small></span>
   </a>
-  <nav class="main" aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#book">Pickup &amp; delivery</a><a href="#faq">FAQ</a><a href="#visit">Visit us</a></nav>
+  <nav class="main" aria-label="Main"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#how">How it works</a><a href="#book">Pickup &amp; delivery</a><a href="#faq">FAQ</a><a href="#visit">Visit us</a></nav>
   <div class="hd-actions">
     <a class="btn btn-outline sm" href="tel:+442086890529">Call us</a>
     <a class="btn btn-primary sm" href="#book">Book a pickup</a>
@@ -275,10 +301,12 @@ footer .brand b{color:#fff}
     <div><div class="eyebrow">Our services</div><h2>Everything your wardrobe needs</h2></div>
     <p class="sub" style="max-width:420px">From a single shirt to a wedding dress, everything's cleaned, pressed or altered with care right here in Thornton Heath.</p>
   </div>
-  <div class="svc">
-    <article class="svc-card reveal"><div class="ic">&#129701;</div><h3>Dry cleaning</h3><p>Premium cleaning for suits, dresses, coats and delicate fabrics, finished and pressed by hand.</p><a href="#book">Book now &rarr;</a></article>
-    <article class="svc-card reveal"><div class="ic">&#128084;</div><h3>Shirt service</h3><p>Crisp, washed and pressed shirts, ready for the working week.</p><a href="#book">Book now &rarr;</a></article>
-    <article class="svc-card reveal"><div class="ic">&#129525;</div><h3>Tailoring &amp; alterations</h3><p>Shortening, lengthening, tapering, zips and custom adjustments for a precise fit.</p><a href="#book">Book now &rarr;</a></article>
+  <div class="svc-main">
+    <article class="svc-photo reveal"><img src="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/svc-dry-cleaning.webp" alt="Suits and jackets cleaned and bagged, with pressed shirts" width="1200" height="800" loading="lazy"><div class="b"><h3>Dry cleaning</h3><p>Premium cleaning for suits, dresses, coats and delicate fabrics, finished and pressed by hand.</p><a href="#book">Book now &rarr;</a></div></article>
+    <article class="svc-photo reveal"><img src="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/svc-shirts.webp" alt="Freshly washed and pressed shirts, folded and bagged" width="1200" height="800" loading="lazy"><div class="b"><h3>Shirt service</h3><p>Crisp, washed and pressed shirts, ready for the working week.</p><a href="#book">Book now &rarr;</a></div></article>
+    <article class="svc-photo reveal"><img src="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/svc-tailoring.webp" alt="Our sewing machine for alterations and repairs" width="1200" height="900" loading="lazy"><div class="b"><h3>Tailoring, alterations &amp; repairs</h3><p>Shortening, lengthening, tapering, zips, repairs and custom adjustments for a precise fit.</p><a href="#book">Book now &rarr;</a></div></article>
+  </div>
+  <div class="svc rest">
     <article class="svc-card feat reveal"><div class="ic">&#128112;</div><h3>Wedding dress cleaning</h3><p>Specialist cleaning and preservation for lace, beading and delicate fabrics, before or after the big day.</p><a href="tel:+442086890529">Call to discuss &rarr;</a></article>
     <article class="svc-card reveal"><div class="ic">&#128719;&#65039;</div><h3>Curtains &amp; duvets</h3><p>Home furnishings cleaned with methods suited to each fabric for a fresh, clean finish.</p><a href="#book">Book now &rarr;</a></article>
     <article class="svc-card reveal"><div class="ic">&#9889;</div><h3>Same-day service</h3><p>Need it fast? Same-day turnaround on many items. Call ahead to check availability.</p><a href="tel:+442086890529">Call to check &rarr;</a></article>
@@ -286,6 +314,19 @@ footer .brand b{color:#fff}
     <article class="svc-card reveal"><div class="ic">&#127968;</div><h3>Home delivery</h3><p>Your cleaned and tailored garments delivered back to your door.</p><a href="#book">Request delivery &rarr;</a></article>
   </div>
 </div></section>
+
+<section class="s" id="gallery" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">Gallery</div><h2>Inside our shop</h2></div>
+    <p class="sub" style="max-width:420px">Come and see us at 816 London Road, Thornton Heath. Everything is cleaned, pressed and altered right here.</p></div>
+  <div class="gal">
+    <button class="g g1 reveal" data-full="img/gal-counter.webp"><img src="img/gal-counter.webp" alt="Our front counter and dry cleaning machine" width="1200" height="900" loading="lazy"></button>
+    <button class="g reveal" data-full="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/gal-shopfront.webp"><img src="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/gal-shopfront.webp" alt="London Quality Dry Cleaners shopfront on London Road" width="1200" height="1200" loading="lazy"></button>
+    <button class="g reveal" data-full="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/gal-inside.webp"><img src="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/gal-inside.webp" alt="Inside the shop, looking out to London Road" width="1200" height="900" loading="lazy"></button>
+    <button class="g reveal" data-full="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/gal-welcome.webp"><img src="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/gal-welcome.webp" alt="Our welcome sign and cleaning machine" width="1200" height="2133" loading="lazy"></button>
+    <button class="g reveal" data-full="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/gal-window.webp"><img src="https://dpiugcjcavcpbtwbrtdj.supabase.co/storage/v1/object/public/lqc-site/gal-window.webp" alt="Shop window with cleaned garments on display" width="1200" height="900" loading="lazy"></button>
+  </div>
+</div></section>
+<dialog id="lb" aria-label="Photo"><button class="x" aria-label="Close">&times;</button><img alt=""></dialog>
 
 <section class="s" id="how" style="padding-top:0"><div class="wrap">
   <div class="head"><div><div class="eyebrow">How it works</div><h2>Fresh clothes in three easy steps</h2></div></div>
@@ -425,6 +466,7 @@ footer .brand b{color:#fff}
       .then(function(r){if(!r.ok)throw 0;f.classList.add('done')})
       .catch(function(){b.disabled=false;b.textContent=bt;alert('Sorry, that didn\'t send. Please call us on 020 8689 0529.')});
   });
+  var lb=document.getElementById('lb');if(lb&&lb.showModal){document.querySelectorAll('.gal .g').forEach(function(g){g.addEventListener('click',function(){var i=lb.querySelector('img');i.src=g.dataset.full;i.alt=g.querySelector('img').alt;lb.showModal()})});lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))lb.close()})}
   var r=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});r.forEach(function(el){io.observe(el)})}else r.forEach(function(el){el.classList.add('in')});
 })();
