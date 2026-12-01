@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14213D">
+<title>Ready · London Quality Cleaners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#14213D;--paper:#FBF8F3;--card:#fff;--line:#E7E1D7;--mut:#5D6577;
+  --teal:#0F766E;--tealbg:#E6F4F1;--gold:#C9A227;--goldbg:#FBF3DA;--coral:#C2410C;--coralbg:#FDECE5;
+  --r:12px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#F2EEE6;--paper:#10172A;--card:#18213A;--line:#2A3552;--mut:#A3ABBD;
+  --teal:#4FD1C0;--tealbg:#123A3A;--gold:#E6C35C;--goldbg:#3A3218;--coral:#FF9A76;--coralbg:#3E2219;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px}
+.brand{display:flex;flex-direction:column}
+.brand b{font:400 1.7rem/1 'DM Serif Display',Georgia,serif}
+.brand span{color:var(--mut);font-size:.85rem}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:6px 10px;border-radius:99px;background:var(--tealbg);color:var(--teal);white-space:nowrap}
+.pill.off{background:var(--coralbg);color:var(--coral)}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+h2{font:400 1.35rem/1.2 'DM Serif Display',Georgia,serif;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px}
+.field{margin-bottom:14px;position:relative}
+input,textarea{width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:1.05rem}
+textarea{min-height:52px;resize:vertical;font-size:1rem}
+input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+.hint{color:var(--mut);font-size:.82rem;margin-top:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+.btn{appearance:none;border:0;border-radius:10px;padding:14px 18px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--paper);font-size:1rem}
+.btn.big{width:100%;padding:17px;font-size:1.1rem;background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:9px 12px;font-size:.9rem}
+.btn.ok{background:var(--teal);color:#fff;padding:9px 14px;font-size:.9rem}
+.btn:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sugg{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:4px;box-shadow:0 8px 24px rgba(20,33,61,.12);overflow:hidden}
+.sugg button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+.sugg button:last-child{border-bottom:0}
+.sugg button:hover,.sugg button:focus{background:var(--tealbg)}
+.sugg small{color:var(--mut)}
+nav{display:flex;gap:6px;margin:22px 0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{background:none;border:0;padding:10px 12px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
+.count{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:var(--line);font-size:.78rem;margin-left:4px;text-align:center}
+.list{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.item .who{font-weight:700}
+.item .meta{color:var(--mut);font-size:.88rem}
+.item .acts{display:flex;gap:8px;grid-row:1/span 2;grid-column:2}
+@media (max-width:520px){.item{grid-template-columns:1fr}.item .acts{grid-row:auto;grid-column:1}}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.tag.d{background:var(--goldbg);color:var(--gold)}
+.tag.late{background:var(--coralbg);color:var(--coral)}
+.tag.s{background:var(--tealbg);color:var(--teal)}
+.empty{color:var(--mut);text-align:center;padding:28px 10px}
+.search{margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--ink);color:var(--paper);padding:13px 18px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px);transition:transform .25s;z-index:20}
+.toast.show{transform:translate(-50%,0)}
+.toast.err{background:var(--coral);color:#fff}
+.notice{background:var(--goldbg);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:.92rem}
+.msg{font-size:.9rem}
+.msg .st{font-weight:700}
+.msg .st.sent{color:var(--teal)}.msg .st.failed,.msg .st.not_sent{color:var(--coral)}
+.login{max-width:420px;margin:8vh auto 0}
+ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Login -->
+  <section id="login" class="login hidden">
+    <div class="brand" style="margin-bottom:18px"><b>Ready</b><span>London Quality Cleaners</span></div>
+    <div class="card">
+      <h2>Log in</h2>
+      <form id="loginForm">
+        <div class="field"><label for="email">Shop email</label>
+          <input id="email" type="email" autocomplete="username" required placeholder="you@example.com"></div>
+        <div class="field"><label for="pw">Password</label>
+          <input id="pw" type="password" autocomplete="current-password" required></div>
+        <button class="btn big" type="submit">Log in</button>
+        <p class="hint">You only need to do this once on each device.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="app" class="hidden">
+    <header>
+      <div class="brand"><b>Ready</b><span>London Quality Cleaners</span></div>
+      <span id="phonePill" class="pill off"><i></i><span>Checking…</span></span>
+    </header>
+
+    <div id="notConnected" class="notice hidden">Texts won't send until the shop phone is connected. Go to <b>Settings</b> to set it up.</div>
+
+    <form id="readyForm" class="card" autocomplete="off">
+      <h2>Order ready</h2>
+      <div class="row">
+        <div class="field"><label for="name">Customer name</label>
+          <input id="name" required placeholder="e.g. Sarah Khan">
+          <div id="sugg" class="sugg hidden" role="listbox"></div></div>
+        <div class="field"><label for="phone">Mobile</label>
+          <input id="phone" type="tel" inputmode="tel" required placeholder="07123 456789"></div>
+      </div>
+      <div class="field"><label for="items">What's ready? <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
+        <input id="items" placeholder="e.g. 2 shirts, 1 suit"></div>
+      <button class="btn big" id="readyBtn" type="submit">Text customer it's ready</button>
+      <p class="hint">Start typing a name or number to pick a customer who's been before.</p>
+    </form>
+
+    <nav role="tablist">
+      <button role="tab" aria-selected="true" data-tab="waiting">Waiting<span class="count" id="cWaiting">0</span></button>
+      <button role="tab" aria-selected="false" data-tab="collected">Collected</button>
+      <button role="tab" aria-selected="false" data-tab="messages">Texts sent</button>
+      <button role="tab" aria-selected="false" data-tab="settings">Settings</button>
+    </nav>
+
+    <div data-panel="waiting">
+      <input id="search" class="search" type="search" placeholder="Search name, number or order #">
+      <div id="waiting" class="list"></div>
+    </div>
+    <div data-panel="collected" class="hidden"><div id="collected" class="list"></div></div>
+    <div data-panel="messages" class="hidden"><div id="messages" class="list"></div></div>
+    <div data-panel="settings" class="hidden">
+      <div class="card" style="margin-bottom:14px">
+        <h2>Connect the shop phone</h2>
+        <ol>
+          <li>On the shop's Android phone, install <b>SMS Gateway for Android</b> from the Play Store.</li>
+          <li>Open it, turn on <b>Cloud server</b>, then tap <b>Start</b>. It creates an account for you.</li>
+          <li>Type the <b>username</b> and <b>password</b> it shows below, and tap Save.</li>
+          <li>Keep the phone plugged in, on Wi-Fi, with the app running.</li>
+        </ol>
+        <form id="connectForm" autocomplete="off">
+          <div class="row">
+            <div class="field"><label for="gwUser">Username</label><input id="gwUser" autocomplete="off"></div>
+            <div class="field"><label for="gwPass">Password</label><input id="gwPass" type="password" autocomplete="new-password"></div>
+          </div>
+          <button class="btn" type="submit">Save phone</button>
+        </form>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <h2>Send a test text</h2>
+        <form id="testForm" class="row" style="align-items:end">
+          <div class="field" style="margin:0"><label for="testPhone">Your mobile</label><input id="testPhone" type="tel" placeholder="07123 456789" required></div>
+          <button class="btn" type="submit">Send test</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>How reminders work</h2>
+        <p class="msg" style="margin:0 0 10px">If an order isn't collected, the customer gets a reminder text after <b>7 days</b> and again after <b>14 days</b>. Reminders only go out Monday–Saturday, 8:30am–6:30pm.</p>
+        <p class="hint" id="who"></p>
+        <button class="btn ghost" id="logout" type="button">Log out</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+const SB_URL='https://dpiugcjcavcpbtwbrtdj.supabase.co';
+const SB_KEY='sb_publishable_hq-R4iTGJZwNfTsMLYQMbA_I_RPEGFG';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;
+function toast(t,err){const el=$('#toast');el.textContent=t;el.className='toast show'+(err?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>el.className='toast',3500)}
+function fmtPhone(p){return p&&p.startsWith('+44')?'0'+p.slice(3,7)+' '+p.slice(7):p}
+function days(d){return Math.floor((Date.now()-new Date(d))/864e5)}
+function when(d){const dt=new Date(d);return dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+async function fn(body){
+  const {data:{session}}=await sb.auth.getSession();
+  const r=await fetch(SB_URL+'/functions/v1/sms',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session?.access_token||'')},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error||'Something went wrong');
+  return j;
+}
+
+/* ---------- auth ---------- */
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const b=e.submitter;b.disabled=true;
+  const {error}=await sb.auth.signInWithPassword({email:$('#email').value.trim().toLowerCase(),password:$('#pw').value});
+  b.disabled=false;
+  if(error) toast('Email or password not recognised',true); else $('#pw').value='';
+});
+$('#logout').addEventListener('click',()=>sb.auth.signOut());
+sb.auth.onAuthStateChange((_ev,session)=>show(session));
+sb.auth.getSession().then(({data})=>show(data.session));
+
+let started=false;
+async function show(session){
+  if(!session){$('#login').classList.remove('hidden');$('#app').classList.add('hidden');started=false;return}
+  $('#login').classList.add('hidden');$('#app').classList.remove('hidden');
+  $('#who').textContent='Logged in as '+session.user.email;
+  if(started) return; started=true;
+  history.replaceState(null,'',location.pathname);
+  status(); load(); setInterval(load,60000);
+}
+async function status(){
+  try{
+    const s=await fn({action:'status'});
+    const p=$('#phonePill');
+    p.className='pill'+(s.connected?'':' off');
+    p.querySelector('span').textContent=s.connected?'Phone connected':'Phone not connected';
+    $('#notConnected').classList.toggle('hidden',s.connected);
+  }catch(e){
+    if(/log in/i.test(e.message)){toast('This email isn\'t set up for the shop. Ask Ronak to add it.',true);sb.auth.signOut()}
+  }
+}
+
+/* ---------- customer suggestions ---------- */
+let suggT;
+async function suggest(q){
+  q=q.trim();const box=$('#sugg');
+  if(q.length<2){box.classList.add('hidden');return}
+  const digits=q.replace(/\D/g,'');
+  let qb=sb.from('customers').select('id,name,phone').order('last_order_at',{ascending:false}).limit(5);
+  if(digits.length>=3){const d=digits.startsWith('0')?digits.slice(1):digits;qb=qb.ilike('phone','%'+d+'%')}
+  else qb=qb.ilike('name','%'+q.replace(/[%_]/g,'')+'%');
+  const {data}=await qb;
+  if(!data||!data.length){box.classList.add('hidden');return}
+  box.innerHTML=data.map(c=>`<button type="button" role="option" data-n="${esc(c.name)}" data-p="${esc(fmtPhone(c.phone))}"><span>${esc(c.name)}</span><small>${esc(fmtPhone(c.phone))}</small></button>`).join('');
+  box.classList.remove('hidden');
+}
+['#name','#phone'].forEach(id=>$(id).addEventListener('input',e=>{clearTimeout(suggT);suggT=setTimeout(()=>suggest(e.target.value),200)}));
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#name').value=b.dataset.n;$('#phone').value=b.dataset.p;$('#sugg').classList.add('hidden');$('#items').focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('#sugg')&&!e.target.closest('#name')&&!e.target.closest('#phone'))$('#sugg').classList.add('hidden')});
+
+/* ---------- mark ready ---------- */
+$('#readyForm').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#readyBtn');b.disabled=true;b.textContent='Sending…';
+  try{
+    const {data:order,error}=await sb.rpc('mark_ready',{p_name:$('#name').value,p_phone:$('#phone').value,p_items:$('#items').value});
+    if(error) throw new Error(error.message.replace(/^.*?:\s*/,''));
+    const r=await fn({action:'ready',order_id:order.id});
+    const first=$('#name').value.trim().split(/\s+/)[0];
+    if(r.status==='sent') toast(`Texted ${first} – order #${order.ref}`);
+    else toast(`Order #${order.ref} saved, but the text didn't send: ${r.error}`,true);
+    e.target.reset();$('#name').focus();load();
+  }catch(err){toast(err.message,true)}
+  b.disabled=false;b.textContent='Text customer it\'s ready';
+});
+
+/* ---------- lists ---------- */
+let waitingData=[];
+async function load(){
+  const [w,c,m]=await Promise.all([
+    sb.from('orders').select('id,ref,items,ready_at,reminder1_at,reminder2_at,customers(name,phone)').eq('status','ready').order('ready_at',{ascending:true}).limit(500),
+    sb.from('orders').select('id,ref,items,ready_at,collected_at,customers(name,phone)').eq('status','collected').order('collected_at',{ascending:false}).limit(50),
+    sb.from('messages').select('kind,phone,body,status,error,created_at').order('created_at',{ascending:false}).limit(60)
+  ]);
+  waitingData=w.data||[];$('#cWaiting').textContent=waitingData.length;
+  renderWaiting();
+  $('#collected').innerHTML=(c.data||[]).map(o=>`<div class="item"><div><span class="who">${esc(o.customers?.name)}</span> <span class="meta">#${esc(o.ref)}</span><div class="meta">Collected ${when(o.collected_at)}${o.items?' · '+esc(o.items):''}</div></div></div>`).join('')||'<p class="empty">Nothing collected yet.</p>';
+  const label={ready:'Ready',reminder7:'7-day reminder',reminder14:'14-day reminder',test:'Test'};
+  const st={sent:'Sent',failed:'Failed',not_sent:'Not sent'};
+  $('#messages').innerHTML=(m.data||[]).map(x=>`<div class="item msg"><div><span class="st ${x.status}">${st[x.status]}</span> · ${label[x.kind]} to ${esc(fmtPhone(x.phone))} <span class="meta">${when(x.created_at)}</span><div class="meta">${esc(x.body)}</div>${x.error?`<div class="meta" style="color:var(--coral)">${esc(x.error)}</div>`:''}</div></div>`).join('')||'<p class="empty">No texts yet.</p>';
+}
+function renderWaiting(){
+  const q=$('#search').value.trim().toLowerCase(),qd=q.replace(/\D/g,'').replace(/^0/,'');
+  const rows=waitingData.filter(o=>!q||(o.customers?.name||'').toLowerCase().includes(q)||o.ref.includes(q.replace('#',''))||(qd.length>=3&&(o.customers?.phone||'').includes(qd)));
+  $('#waiting').innerHTML=rows.map(o=>{
+    const d=days(o.ready_at);
+    const age=d===0?'<span class="tag s">Today</span>':`<span class="tag ${d>=14?'late':'d'}">${d} day${d>1?'s':''}</span>`;
+    const rem=o.reminder2_at?' · 2 reminders sent':o.reminder1_at?' · 1 reminder sent':'';
+    return `<div class="item"><div><span class="who">${esc(o.customers?.name)}</span> <span class="meta">#${esc(o.ref)}</span>${age}
+      <div class="meta">${esc(fmtPhone(o.customers?.phone))}${o.items?' · '+esc(o.items):''}${rem}</div></div>
+      <div class="acts"><button class="btn ghost" data-resend="${o.id}">Text again</button><button class="btn ok" data-collect="${o.id}">Collected</button></div></div>`;
+  }).join('')||`<p class="empty">${q?'No match.':'No orders waiting. Nice!'}</p>`;
+}
+$('#search').addEventListener('input',renderWaiting);
+$('#waiting').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-collect]'),r=e.target.closest('[data-resend]');
+  if(c){c.disabled=true;const {error}=await sb.from('orders').update({status:'collected',collected_at:new Date().toISOString()}).eq('id',c.dataset.collect);
+    if(error){toast(error.message,true);c.disabled=false}else{toast('Marked as collected');load()}}
+  if(r){r.disabled=true;try{const x=await fn({action:'resend',order_id:r.dataset.resend});toast(x.status==='sent'?'Text sent again':'Didn\'t send: '+x.error,x.status!=='sent');load()}catch(err){toast(err.message,true)}r.disabled=false}
+});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav [role=tab]').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('nav [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==t.dataset.tab));
+}));
+
+/* ---------- settings ---------- */
+$('#connectForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{await fn({action:'connect',username:$('#gwUser').value,password:$('#gwPass').value});e.target.reset();toast('Phone saved. Send a test text to check.');status()}
+  catch(err){toast(err.message,true)}
+});
+$('#testForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{const r=await fn({action:'test',phone:$('#testPhone').value});toast(r.status==='sent'?'Test text sent':'Didn\'t send: '+r.error,r.status!=='sent');load()}
+  catch(err){toast(err.message,true)}
+});
+})();
+</script>
+</body>
+</html>
