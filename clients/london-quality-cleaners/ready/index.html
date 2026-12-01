@@ -52,7 +52,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal)}
 .sugg button:hover,.sugg button:focus{background:var(--tealbg)}
 .sugg small{color:var(--mut)}
 nav{display:flex;gap:6px;margin:22px 0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
-nav button{background:none;border:0;padding:10px 12px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav button{background:none;border:0;padding:10px 10px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
 .count{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:var(--line);font-size:.78rem;margin-left:4px;text-align:center}
 .list{display:grid;gap:10px}
@@ -67,8 +67,8 @@ nav button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
 .tag.s{background:var(--tealbg);color:var(--teal)}
 .empty{color:var(--mut);text-align:center;padding:28px 10px}
 .search{margin-bottom:12px}
-.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--ink);color:var(--paper);padding:13px 18px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px);transition:transform .25s;z-index:20}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);visibility:hidden;background:var(--ink);color:var(--paper);padding:13px 18px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px);transition:transform .25s;z-index:20}
+.toast.show{transform:translate(-50%,0);visibility:visible}
 .toast.err{background:var(--coral);color:#fff}
 .notice{background:var(--goldbg);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:.92rem}
 .msg{font-size:.9rem}
@@ -126,7 +126,7 @@ ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
     <nav role="tablist">
       <button role="tab" aria-selected="true" data-tab="waiting">Waiting<span class="count" id="cWaiting">0</span></button>
       <button role="tab" aria-selected="false" data-tab="collected">Collected</button>
-      <button role="tab" aria-selected="false" data-tab="messages">Texts sent</button>
+      <button role="tab" aria-selected="false" data-tab="messages">Texts</button>
       <button role="tab" aria-selected="false" data-tab="settings">Settings</button>
     </nav>
 
