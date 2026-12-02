@@ -349,7 +349,20 @@ $('#waiting').addEventListener('click',async e=>{
 /* ---------- scan to collect ---------- */
 function showCollect(num){
   const o=waitingData.find(x=>x.ref===String(num));const card=$('#collectCard');
-  if(!o){card.classList.remove('hidden');card.innerHTML=`<p style="margin:0 0 10px"><b>Ticket #${esc(num)}</b> isn't on the waiting list. It may already be collected, or it was never marked ready.</p><button class="btn ghost" data-cc="close">OK</button>`;return}
+  if(!o){card.classList.remove('hidden');card.innerHTML=`<p style="margin:0 0 6px"><b>Ticket #${esc(num)}</b> wasn't marked ready in the app.</p>
+    <p class="hint" style="margin:0 0 12px">Customer collecting now? Copy their name and mobile from the ticket so it's recorded and they get the thank-you text.</p>
+    <form id="rcForm" autocomplete="off"><input type="hidden" id="rcTicket" value="${esc(num)}">
+      <div class="field"><label for="rcName">Customer name</label><input id="rcName" required></div>
+      <div class="field"><label for="rcPhone">Mobile</label><input id="rcPhone" type="tel" inputmode="tel" required></div>
+      <div class="acts" style="justify-content:flex-start"><button class="btn ok" type="submit">Record collection</button><button class="btn ghost" type="button" data-cc="close">Skip</button></div>
+    </form>`;
+    card.querySelector('#rcPhone').addEventListener('change',async e=>{const d=e.target.value.replace(/\D/g,'').replace(/^(44|0)/,'');if(d.length<9||$('#rcName').value)return;
+      const {data}=await sb.from('customers').select('name').ilike('phone','%'+d).limit(1);if(data&&data[0])$('#rcName').value=data[0].name});
+    card.querySelector('#rcForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('[type=submit]');b.disabled=true;
+      const {error}=await sb.rpc('record_collected',{p_ticket:$('#rcTicket').value,p_name:$('#rcName').value,p_phone:$('#rcPhone').value});
+      if(error){toast(error.message,true);b.disabled=false;return}
+      card.classList.add('hidden');toast('Collection recorded');load()});
+    card.scrollIntoView({block:'nearest'});return}
   const pay=o.amount>0?`<div style="font-size:1.6rem;font-weight:700;margin:6px 0">£${Number(o.amount).toFixed(2)} to pay</div>`:'<div class="meta" style="margin:6px 0">Nothing to pay</div>';
   card.classList.remove('hidden');
   card.innerHTML=`<div class="meta">Ticket #${esc(o.ref)}${o.pieces?' · '+o.pieces+' pcs':''} · waiting ${days(o.ready_at)===0?'since today':days(o.ready_at)+' day'+(days(o.ready_at)>1?'s':'')}</div>
