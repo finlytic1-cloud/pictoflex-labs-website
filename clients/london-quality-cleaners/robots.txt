@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /ready/
+Disallow: /review/
+
 Sitemap: https://londonqualitycleaners.co.uk/sitemap.xml

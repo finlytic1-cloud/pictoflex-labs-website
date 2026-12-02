@@ -146,6 +146,9 @@ ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
     </nav>
 
     <div data-panel="waiting">
+      <button class="btn big" id="collectScan" type="button" style="margin-bottom:10px">Scan ticket to collect</button>
+      <div id="collectHost"></div>
+      <div id="collectCard" class="card hidden" style="margin-bottom:12px"></div>
       <input id="search" class="search" type="search" placeholder="Search name, number or order #">
       <div id="waiting" class="list"></div>
     </div>
@@ -176,8 +179,9 @@ ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
         </form>
       </div>
       <div class="card">
-        <h2>How reminders work</h2>
+        <h2>How the automatic texts work</h2>
         <p class="msg" style="margin:0 0 10px">If an order isn't collected, the customer gets a reminder text after <b>7 days</b> and again after <b>14 days</b>. Reminders only go out Monday–Saturday, 8:30am–6:30pm.</p>
+        <p class="msg" style="margin:0 0 10px">The day after an order is collected, the customer gets one thank-you text asking for a Google review (from 10am, never more than once every 6 months per customer). If someone replies STOP, open the Texts tab and tap <b>They replied STOP</b>.</p>
         <p class="hint" id="who"></p>
         <button class="btn ghost" id="logout" type="button">Log out</button>
       </div>
@@ -260,13 +264,16 @@ $('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 let scanStream=null,scanTimer=null;
 function stopScan(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}$('#scanVideo').srcObject=null;$('#scanner').classList.add('hidden')}
 function loadZx(){return window.ZXing?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=ok;s.onerror=()=>no(new Error('Scanner failed to load. Type the number instead.'));document.head.appendChild(s)})}
-$('#scanBtn').addEventListener('click',async()=>{
+const scanHome=$('#scanner').parentNode,scanNext=$('#scanner').nextSibling;
+async function startScan(host,onNum){
   try{
+    stopScan();
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error('Camera not available here. Type the number instead.');
     await loadZx();
+    const box=$('#scanner');host?host.appendChild(box):scanHome.insertBefore(box,scanNext);
     const v=$('#scanVideo');
     scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
-    v.srcObject=scanStream;$('#scanner').classList.remove('hidden');await v.play().catch(()=>{});
+    v.srcObject=scanStream;box.classList.remove('hidden');await v.play().catch(()=>{});
     const hints=new Map();
     hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.CODE_39,ZXing.BarcodeFormat.CODE_128]);
     hints.set(ZXing.DecodeHintType.TRY_HARDER,true);
@@ -278,11 +285,11 @@ $('#scanBtn').addEventListener('click',async()=>{
       let num='';
       try{num=reader.decodeWithState(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)))).getText().replace(/\D/g,'')}catch(_){return}
       if(!num) return;
-      stopScan();$('#ticket').value=num;navigator.vibrate&&navigator.vibrate(80);
-      toast('Ticket #'+num+' scanned');$('#pieces').focus();
+      stopScan();navigator.vibrate&&navigator.vibrate(80);onNum(num);
     },250);
   }catch(err){stopScan();toast(/Permission|NotAllowed/i.test(String(err&&err.name)+String(err&&err.message))?'Allow camera access to scan, or type the number.':(err.message||'Camera not available. Type the number instead.'),true)}
-});
+}
+$('#scanBtn').addEventListener('click',()=>startScan(null,num=>{$('#ticket').value=num;toast('Ticket #'+num+' scanned');$('#pieces').focus()}));
 $('#scanStop').addEventListener('click',stopScan);
 document.addEventListener('click',e=>{if(!e.target.closest('#sugg')&&!e.target.closest('#name')&&!e.target.closest('#phone'))$('#sugg').classList.add('hidden')});
 
@@ -309,14 +316,14 @@ async function load(){
   const [w,c,m]=await Promise.all([
     sb.from('orders').select('id,ref,items,pieces,amount,ready_at,reminder1_at,reminder2_at,customers(name,phone)').eq('status','ready').order('ready_at',{ascending:true}).limit(500),
     sb.from('orders').select('id,ref,items,pieces,amount,ready_at,collected_at,customers(name,phone)').eq('status','collected').order('collected_at',{ascending:false}).limit(50),
-    sb.from('messages').select('kind,phone,body,status,error,created_at').order('created_at',{ascending:false}).limit(60)
+    sb.from('messages').select('kind,phone,body,status,error,created_at,customer_id,customers(no_review_texts)').order('created_at',{ascending:false}).limit(60)
   ]);
   waitingData=w.data||[];$('#cWaiting').textContent=waitingData.length;
   renderWaiting();
   $('#collected').innerHTML=(c.data||[]).map(o=>`<div class="item"><div><span class="who">${esc(o.customers?.name)}</span> <span class="meta">#${esc(o.ref)}</span><div class="meta">Collected ${when(o.collected_at)}${detail(o)}</div></div></div>`).join('')||'<p class="empty">Nothing collected yet.</p>';
-  const label={ready:'Ready',reminder7:'7-day reminder',reminder14:'14-day reminder',test:'Test'};
+  const label={ready:'Ready',reminder7:'7-day reminder',reminder14:'14-day reminder',test:'Test',review:'Review request'};
   const st={sent:'Sent',failed:'Failed',not_sent:'Not sent'};
-  $('#messages').innerHTML=(m.data||[]).map(x=>`<div class="item msg"><div><span class="st ${x.status}">${st[x.status]}</span> · ${label[x.kind]} to ${esc(fmtPhone(x.phone))} <span class="meta">${when(x.created_at)}</span><div class="meta">${esc(x.body)}</div>${x.error?`<div class="meta" style="color:var(--coral)">${esc(x.error)}</div>`:''}</div></div>`).join('')||'<p class="empty">No texts yet.</p>';
+  $('#messages').innerHTML=(m.data||[]).map(x=>`<div class="item msg"><div><span class="st ${x.status}">${st[x.status]}</span> · ${label[x.kind]} to ${esc(fmtPhone(x.phone))} <span class="meta">${when(x.created_at)}</span><div class="meta">${esc(x.body)}</div>${x.error?`<div class="meta" style="color:var(--coral)">${esc(x.error)}</div>`:''}${x.kind==='review'&&x.customer_id?(x.customers?.no_review_texts?'<div class="meta">Opted out of review texts</div>':`<button class="btn ghost" style="margin-top:6px" data-optout="${x.customer_id}">They replied STOP: no more review texts</button>`):''}</div></div>`).join('')||'<p class="empty">No texts yet.</p>';
 }
 function detail(o){const p=[];if(o.pieces)p.push(o.pieces+' pcs');if(o.amount>0)p.push('£'+Number(o.amount).toFixed(2)+' to pay');if(o.items)p.push(esc(o.items));return p.length?' · '+p.join(' · '):''}
 function renderWaiting(){
@@ -339,11 +346,34 @@ $('#waiting').addEventListener('click',async e=>{
   if(r){r.disabled=true;try{const x=await fn({action:'resend',order_id:r.dataset.resend});toast(x.status==='sent'?'Text sent again':'Didn\'t send: '+x.error,x.status!=='sent');load()}catch(err){toast(err.message,true)}r.disabled=false}
 });
 
+/* ---------- scan to collect ---------- */
+function showCollect(num){
+  const o=waitingData.find(x=>x.ref===String(num));const card=$('#collectCard');
+  if(!o){card.classList.remove('hidden');card.innerHTML=`<p style="margin:0 0 10px"><b>Ticket #${esc(num)}</b> isn't on the waiting list. It may already be collected, or it was never marked ready.</p><button class="btn ghost" data-cc="close">OK</button>`;return}
+  const pay=o.amount>0?`<div style="font-size:1.6rem;font-weight:700;margin:6px 0">£${Number(o.amount).toFixed(2)} to pay</div>`:'<div class="meta" style="margin:6px 0">Nothing to pay</div>';
+  card.classList.remove('hidden');
+  card.innerHTML=`<div class="meta">Ticket #${esc(o.ref)}${o.pieces?' · '+o.pieces+' pcs':''} · waiting ${days(o.ready_at)===0?'since today':days(o.ready_at)+' day'+(days(o.ready_at)>1?'s':'')}</div>
+    <div class="who" style="font-size:1.2rem">${esc(o.customers?.name)}</div>${pay}
+    <div class="acts" style="justify-content:flex-start"><button class="btn ok big" data-cc="yes" data-id="${o.id}" style="width:auto">Mark collected</button><button class="btn ghost" data-cc="close">Cancel</button></div>`;
+  card.scrollIntoView({block:'nearest'});
+}
+$('#collectScan').addEventListener('click',()=>{$('#collectCard').classList.add('hidden');startScan($('#collectHost'),showCollect)});
+$('#collectCard').addEventListener('click',async e=>{const b=e.target.closest('[data-cc]');if(!b)return;
+  if(b.dataset.cc==='close'){$('#collectCard').classList.add('hidden');return}
+  b.disabled=true;const {error}=await sb.from('orders').update({status:'collected',collected_at:new Date().toISOString()}).eq('id',b.dataset.id).eq('status','ready');
+  if(error){toast(error.message,true);b.disabled=false;return}
+  $('#collectCard').classList.add('hidden');toast('Marked as collected');load();
+});
+
 /* ---------- tabs ---------- */
 document.querySelectorAll('nav [role=tab]').forEach(t=>t.addEventListener('click',()=>{
   document.querySelectorAll('nav [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));
   document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==t.dataset.tab));
 }));
+
+$('#messages').addEventListener('click',async e=>{const b=e.target.closest('[data-optout]');if(!b)return;b.disabled=true;
+  const {error}=await sb.from('customers').update({no_review_texts:true}).eq('id',b.dataset.optout);
+  if(error){toast(error.message,true);b.disabled=false}else{toast('Done. They won\'t get review texts again.');load()}});
 
 /* ---------- settings ---------- */
 $('#connectForm').addEventListener('submit',async e=>{
