@@ -79,6 +79,8 @@ nav button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
 .msg .st.sent{color:var(--teal)}.msg .st.failed,.msg .st.not_sent{color:var(--coral)}
 .login{max-width:420px;margin:8vh auto 0}
 ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
+.tk{display:flex;gap:8px}.tk input{flex:1;min-width:0}.tk .btn{white-space:nowrap}
+.scanner{margin:-4px 0 14px}.scanner video{width:100%;max-height:260px;object-fit:cover;border-radius:10px;background:#000;display:block}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -113,6 +115,18 @@ ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
 
     <form id="readyForm" class="card" autocomplete="off">
       <h2>Order ready</h2>
+      <div class="field"><label for="ticket">Ticket number</label>
+        <div class="tk"><input id="ticket" inputmode="numeric" pattern="[0-9 ]*" required placeholder="e.g. 13152">
+        <button class="btn" id="scanBtn" type="button">Scan ticket</button></div></div>
+      <div id="scanner" class="scanner hidden"><video id="scanVideo" playsinline muted></video>
+        <p class="hint">Point the camera at the barcode on the ticket.</p>
+        <button class="btn ghost" id="scanStop" type="button">Cancel</button></div>
+      <div class="row">
+        <div class="field"><label for="pieces">Pieces <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
+          <input id="pieces" type="number" inputmode="numeric" min="1" max="999" placeholder="e.g. 15"></div>
+        <div class="field"><label for="amount">Amount to pay <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
+          <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="£0.00 if paid"></div>
+      </div>
       <div class="row">
         <div class="field"><label for="name">Customer name</label>
           <input id="name" required placeholder="e.g. Sarah Khan">
@@ -120,10 +134,8 @@ ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
         <div class="field"><label for="phone">Mobile</label>
           <input id="phone" type="tel" inputmode="tel" required placeholder="07123 456789"></div>
       </div>
-      <div class="field"><label for="items">What's ready? <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
-        <input id="items" placeholder="e.g. 2 shirts, 1 suit"></div>
       <button class="btn big" id="readyBtn" type="submit">Text customer it's ready</button>
-      <p class="hint">Start typing a name or number to pick a customer who's been before.</p>
+      <p class="hint">Copy these from the ticket. Start typing a name or number to pick a customer who's been before.</p>
     </form>
 
     <nav role="tablist">
@@ -242,20 +254,51 @@ async function suggest(q){
   box.classList.remove('hidden');
 }
 ['#name','#phone'].forEach(id=>$(id).addEventListener('input',e=>{clearTimeout(suggT);suggT=setTimeout(()=>suggest(e.target.value),200)}));
-$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#name').value=b.dataset.n;$('#phone').value=b.dataset.p;$('#sugg').classList.add('hidden');$('#items').focus()});
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#name').value=b.dataset.n;$('#phone').value=b.dataset.p;$('#sugg').classList.add('hidden');$('#readyBtn').focus()});
+
+/* ---------- scan ticket barcode (Code 39) ---------- */
+let scanStream=null,scanTimer=null;
+function stopScan(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}$('#scanVideo').srcObject=null;$('#scanner').classList.add('hidden')}
+function loadZx(){return window.ZXing?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=ok;s.onerror=()=>no(new Error('Scanner failed to load. Type the number instead.'));document.head.appendChild(s)})}
+$('#scanBtn').addEventListener('click',async()=>{
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error('Camera not available here. Type the number instead.');
+    await loadZx();
+    const v=$('#scanVideo');
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    v.srcObject=scanStream;$('#scanner').classList.remove('hidden');await v.play().catch(()=>{});
+    const hints=new Map();
+    hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.CODE_39,ZXing.BarcodeFormat.CODE_128]);
+    hints.set(ZXing.DecodeHintType.TRY_HARDER,true);
+    const reader=new ZXing.MultiFormatReader();reader.setHints(hints);
+    const cv=document.createElement('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true});
+    scanTimer=setInterval(()=>{
+      if(!v.videoWidth) return;
+      cv.width=v.videoWidth;cv.height=v.videoHeight;ctx.drawImage(v,0,0);
+      let num='';
+      try{num=reader.decodeWithState(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)))).getText().replace(/\D/g,'')}catch(_){return}
+      if(!num) return;
+      stopScan();$('#ticket').value=num;navigator.vibrate&&navigator.vibrate(80);
+      toast('Ticket #'+num+' scanned');$('#pieces').focus();
+    },250);
+  }catch(err){stopScan();toast(/Permission|NotAllowed/i.test(String(err&&err.name)+String(err&&err.message))?'Allow camera access to scan, or type the number.':(err.message||'Camera not available. Type the number instead.'),true)}
+});
+$('#scanStop').addEventListener('click',stopScan);
 document.addEventListener('click',e=>{if(!e.target.closest('#sugg')&&!e.target.closest('#name')&&!e.target.closest('#phone'))$('#sugg').classList.add('hidden')});
 
 /* ---------- mark ready ---------- */
 $('#readyForm').addEventListener('submit',async e=>{
   e.preventDefault();const b=$('#readyBtn');b.disabled=true;b.textContent='Sending…';
   try{
-    const {data:order,error}=await sb.rpc('mark_ready',{p_name:$('#name').value,p_phone:$('#phone').value,p_items:$('#items').value});
-    if(error) throw new Error(error.message.replace(/^.*?:\s*/,''));
+    const pcs=$('#pieces').value,amt=$('#amount').value;
+    const {data:order,error}=await sb.rpc('mark_ready',{p_ticket:$('#ticket').value,p_name:$('#name').value,p_phone:$('#phone').value,
+      p_pieces:pcs?parseInt(pcs,10):null,p_amount:amt!==''?Number(amt):null});
+    if(error) throw new Error(error.message);
     const r=await fn({action:'ready',order_id:order.id});
-    const first=$('#name').value.trim().split(/\s+/)[0];
+    const first=$('#name').value.trim().split(/\s+/).filter(w=>!/^(mr|mrs|ms|miss|mx|dr)\.?$/i.test(w))[0]||'customer';
     if(r.status==='sent') toast(`Texted ${first} – order #${order.ref}`);
     else toast(`Order #${order.ref} saved, but the text didn't send: ${r.error}`,true);
-    e.target.reset();$('#name').focus();load();
+    e.target.reset();$('#ticket').focus();load();
   }catch(err){toast(err.message,true)}
   b.disabled=false;b.textContent='Text customer it\'s ready';
 });
@@ -264,17 +307,18 @@ $('#readyForm').addEventListener('submit',async e=>{
 let waitingData=[];
 async function load(){
   const [w,c,m]=await Promise.all([
-    sb.from('orders').select('id,ref,items,ready_at,reminder1_at,reminder2_at,customers(name,phone)').eq('status','ready').order('ready_at',{ascending:true}).limit(500),
-    sb.from('orders').select('id,ref,items,ready_at,collected_at,customers(name,phone)').eq('status','collected').order('collected_at',{ascending:false}).limit(50),
+    sb.from('orders').select('id,ref,items,pieces,amount,ready_at,reminder1_at,reminder2_at,customers(name,phone)').eq('status','ready').order('ready_at',{ascending:true}).limit(500),
+    sb.from('orders').select('id,ref,items,pieces,amount,ready_at,collected_at,customers(name,phone)').eq('status','collected').order('collected_at',{ascending:false}).limit(50),
     sb.from('messages').select('kind,phone,body,status,error,created_at').order('created_at',{ascending:false}).limit(60)
   ]);
   waitingData=w.data||[];$('#cWaiting').textContent=waitingData.length;
   renderWaiting();
-  $('#collected').innerHTML=(c.data||[]).map(o=>`<div class="item"><div><span class="who">${esc(o.customers?.name)}</span> <span class="meta">#${esc(o.ref)}</span><div class="meta">Collected ${when(o.collected_at)}${o.items?' · '+esc(o.items):''}</div></div></div>`).join('')||'<p class="empty">Nothing collected yet.</p>';
+  $('#collected').innerHTML=(c.data||[]).map(o=>`<div class="item"><div><span class="who">${esc(o.customers?.name)}</span> <span class="meta">#${esc(o.ref)}</span><div class="meta">Collected ${when(o.collected_at)}${detail(o)}</div></div></div>`).join('')||'<p class="empty">Nothing collected yet.</p>';
   const label={ready:'Ready',reminder7:'7-day reminder',reminder14:'14-day reminder',test:'Test'};
   const st={sent:'Sent',failed:'Failed',not_sent:'Not sent'};
   $('#messages').innerHTML=(m.data||[]).map(x=>`<div class="item msg"><div><span class="st ${x.status}">${st[x.status]}</span> · ${label[x.kind]} to ${esc(fmtPhone(x.phone))} <span class="meta">${when(x.created_at)}</span><div class="meta">${esc(x.body)}</div>${x.error?`<div class="meta" style="color:var(--coral)">${esc(x.error)}</div>`:''}</div></div>`).join('')||'<p class="empty">No texts yet.</p>';
 }
+function detail(o){const p=[];if(o.pieces)p.push(o.pieces+' pcs');if(o.amount>0)p.push('£'+Number(o.amount).toFixed(2)+' to pay');if(o.items)p.push(esc(o.items));return p.length?' · '+p.join(' · '):''}
 function renderWaiting(){
   const q=$('#search').value.trim().toLowerCase(),qd=q.replace(/\D/g,'').replace(/^0/,'');
   const rows=waitingData.filter(o=>!q||(o.customers?.name||'').toLowerCase().includes(q)||o.ref.includes(q.replace('#',''))||(qd.length>=3&&(o.customers?.phone||'').includes(qd)));
@@ -283,7 +327,7 @@ function renderWaiting(){
     const age=d===0?'<span class="tag s">Today</span>':`<span class="tag ${d>=14?'late':'d'}">${d} day${d>1?'s':''}</span>`;
     const rem=o.reminder2_at?' · 2 reminders sent':o.reminder1_at?' · 1 reminder sent':'';
     return `<div class="item"><div><span class="who">${esc(o.customers?.name)}</span> <span class="meta">#${esc(o.ref)}</span>${age}
-      <div class="meta">${esc(fmtPhone(o.customers?.phone))}${o.items?' · '+esc(o.items):''}${rem}</div></div>
+      <div class="meta">${esc(fmtPhone(o.customers?.phone))}${detail(o)}${rem}</div></div>
       <div class="acts"><button class="btn ghost" data-resend="${o.id}">Text again</button><button class="btn ok" data-collect="${o.id}">Collected</button></div></div>`;
   }).join('')||`<p class="empty">${q?'No match.':'No orders waiting. Nice!'}</p>`;
 }
