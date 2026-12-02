@@ -81,6 +81,22 @@ nav button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
 ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
 .tk{display:flex;gap:8px}.tk input{flex:1;min-width:0}.tk .btn{white-space:nowrap}
 .scanner{margin:-4px 0 14px}.scanner video{width:100%;max-height:260px;object-fit:cover;border-radius:10px;background:#000;display:block}
+.actions2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act{appearance:none;border:0;border-radius:16px;padding:22px 16px;text-align:left;cursor:pointer;background:var(--teal);color:#fff;display:flex;flex-direction:column;gap:6px;min-height:132px;justify-content:flex-end}
+.act b{font:400 1.55rem/1.1 'DM Serif Display',Georgia,serif}
+.act span{font-size:.88rem;opacity:.9;line-height:1.35}
+.act.alt{background:var(--ink);color:var(--paper)}
+.act:active{transform:scale(.98)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.bar h2{margin:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.done{text-align:center;padding:26px 18px}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--tealbg);color:var(--teal);display:grid;place-items:center;font-size:1.8rem;margin:0 auto 10px}
+.done.bad .tick{background:var(--coralbg);color:var(--coral)}
+.done p{margin:0 0 16px;font-size:1.05rem}
+.done .acts{display:grid;gap:10px}
+.toast button{margin-left:12px;background:transparent;border:1.5px solid currentColor;color:inherit;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer}
+.req{color:var(--mut);font-weight:400}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -113,30 +129,46 @@ ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
 
     <div id="notConnected" class="notice hidden">Texts won't send until the shop phone is connected. Go to <b>Settings</b> to set it up.</div>
 
-    <form id="readyForm" class="card" autocomplete="off">
-      <h2>Order ready</h2>
+    <div id="home" class="actions2">
+      <button class="act" id="goReady" type="button"><b>Order ready</b><span>Scan the ticket and text the customer</span></button>
+      <button class="act alt" id="goCollect" type="button"><b>Customer collecting</b><span>Scan the ticket and hand it over</span></button>
+    </div>
+
+    <form id="readyForm" class="card hidden" autocomplete="off">
+      <div class="bar"><h2>Order ready</h2><button class="btn ghost" type="button" data-home>Back</button></div>
       <div class="field"><label for="ticket">Ticket number</label>
         <div class="tk"><input id="ticket" inputmode="numeric" pattern="[0-9 ]*" required placeholder="e.g. 13152">
-        <button class="btn" id="scanBtn" type="button">Scan ticket</button></div></div>
+        <button class="btn" id="scanBtn" type="button">Scan</button></div></div>
       <div id="scanner" class="scanner hidden"><video id="scanVideo" playsinline muted></video>
         <p class="hint">Point the camera at the barcode on the ticket.</p>
         <button class="btn ghost" id="scanStop" type="button">Cancel</button></div>
-      <div class="row">
-        <div class="field"><label for="pieces">Pieces <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
-          <input id="pieces" type="number" inputmode="numeric" min="1" max="999" placeholder="e.g. 15"></div>
-        <div class="field"><label for="amount">Amount to pay <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
-          <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="£0.00 if paid"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="name">Customer name</label>
-          <input id="name" required placeholder="e.g. Sarah Khan">
-          <div id="sugg" class="sugg hidden" role="listbox"></div></div>
-        <div class="field"><label for="phone">Mobile</label>
-          <input id="phone" type="tel" inputmode="tel" required placeholder="07123 456789"></div>
+      <div class="field"><label for="phone">Mobile</label>
+        <input id="phone" type="tel" inputmode="tel" required placeholder="07123 456789">
+        <div id="sugg" class="sugg hidden" role="listbox"></div></div>
+      <div class="field"><label for="name">Customer name</label>
+        <input id="name" required placeholder="e.g. Sarah Khan"></div>
+      <div class="row2">
+        <div class="field"><label for="pieces">Pieces <span class="req">(optional)</span></label>
+          <input id="pieces" type="number" inputmode="numeric" min="1" max="999" placeholder="15"></div>
+        <div class="field"><label for="amount">To pay <span class="req">(optional)</span></label>
+          <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="£0 if paid"></div>
       </div>
       <button class="btn big" id="readyBtn" type="submit">Text customer it's ready</button>
-      <p class="hint">Copy these from the ticket. Start typing a name or number to pick a customer who's been before.</p>
+      <p class="hint">Copy these from the ticket. Type the mobile first: if they've been before, tap their name to fill it in.</p>
     </form>
+
+    <div id="readyDone" class="card done hidden">
+      <div class="tick" aria-hidden="true">✓</div>
+      <p id="doneMsg"></p>
+      <div class="acts"><button class="btn big" id="nextReady" type="button">Scan next ticket</button><button class="btn ghost" type="button" data-home>Finished</button></div>
+    </div>
+
+    <section id="collectPanel" class="card hidden">
+      <div class="bar"><h2>Customer collecting</h2><button class="btn ghost" type="button" data-home>Back</button></div>
+      <div id="collectHost"></div>
+      <div class="tk" style="margin-bottom:4px"><input id="collectTicket" inputmode="numeric" placeholder="Or type the ticket number"><button class="btn" id="collectFind" type="button">Find</button></div>
+      <div id="collectCard" class="hidden" style="margin-top:16px"></div>
+    </section>
 
     <nav role="tablist">
       <button role="tab" aria-selected="true" data-tab="waiting">Waiting<span class="count" id="cWaiting">0</span></button>
@@ -146,9 +178,6 @@ ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
     </nav>
 
     <div data-panel="waiting">
-      <button class="btn big" id="collectScan" type="button" style="margin-bottom:10px">Scan ticket to collect</button>
-      <div id="collectHost"></div>
-      <div id="collectCard" class="card hidden" style="margin-bottom:12px"></div>
       <input id="search" class="search" type="search" placeholder="Search name, number or order #">
       <div id="waiting" class="list"></div>
     </div>
@@ -199,7 +228,9 @@ const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefr
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;
-function toast(t,err){const el=$('#toast');el.textContent=t;el.className='toast show'+(err?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>el.className='toast',3500)}
+function toast(t,err,act){const el=$('#toast');el.textContent=t;el.className='toast show'+(err?' err':'');
+  if(act){const b=document.createElement('button');b.type='button';b.textContent=act.label;b.onclick=()=>{el.className='toast';act.fn()};el.appendChild(b)}
+  clearTimeout(toastT);toastT=setTimeout(()=>el.className='toast',act?7000:3500)}
 function fmtPhone(p){return p&&p.startsWith('+44')?'0'+p.slice(3,7)+' '+p.slice(7):p}
 function days(d){return Math.floor((Date.now()-new Date(d))/864e5)}
 function when(d){const dt=new Date(d);return dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
@@ -243,6 +274,20 @@ async function status(){
   }
 }
 
+/* ---------- screens ---------- */
+function view(v){
+  stopScan();
+  $('#home').classList.toggle('hidden',v!=='home');
+  $('#readyForm').classList.toggle('hidden',v!=='ready');
+  $('#readyDone').classList.toggle('hidden',v!=='done');
+  $('#collectPanel').classList.toggle('hidden',v!=='collect');
+  if(v!=='home') window.scrollTo({top:0});
+}
+function openReady(){$('#readyForm').reset();$('#sugg').classList.add('hidden');view('ready');
+  startScan(null,num=>{$('#ticket').value=num;toast('Ticket #'+num+' scanned');$('#phone').focus()})}
+function openCollect(){$('#collectTicket').value='';$('#collectCard').classList.add('hidden');view('collect');startScan($('#collectHost'),showCollect)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))view('home')});
+
 /* ---------- customer suggestions ---------- */
 let suggT;
 async function suggest(q){
@@ -258,7 +303,7 @@ async function suggest(q){
   box.classList.remove('hidden');
 }
 ['#name','#phone'].forEach(id=>$(id).addEventListener('input',e=>{clearTimeout(suggT);suggT=setTimeout(()=>suggest(e.target.value),200)}));
-$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#name').value=b.dataset.n;$('#phone').value=b.dataset.p;$('#sugg').classList.add('hidden');$('#readyBtn').focus()});
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#name').value=b.dataset.n;$('#phone').value=b.dataset.p;$('#sugg').classList.add('hidden');$('#pieces').focus()});
 
 /* ---------- scan ticket barcode (Code 39) ---------- */
 let scanStream=null,scanTimer=null;
@@ -289,7 +334,12 @@ async function startScan(host,onNum){
     },250);
   }catch(err){stopScan();toast(/Permission|NotAllowed/i.test(String(err&&err.name)+String(err&&err.message))?'Allow camera access to scan, or type the number.':(err.message||'Camera not available. Type the number instead.'),true)}
 }
-$('#scanBtn').addEventListener('click',()=>startScan(null,num=>{$('#ticket').value=num;toast('Ticket #'+num+' scanned');$('#pieces').focus()}));
+$('#scanBtn').addEventListener('click',()=>startScan(null,num=>{$('#ticket').value=num;toast('Ticket #'+num+' scanned');$('#phone').focus()}));
+$('#goReady').addEventListener('click',openReady);
+$('#goCollect').addEventListener('click',openCollect);
+$('#nextReady').addEventListener('click',openReady);
+$('#collectFind').addEventListener('click',()=>{const n=$('#collectTicket').value.replace(/\D/g,'');if(!n){toast('Type the ticket number first',true);return}stopScan();showCollect(n)});
+$('#collectTicket').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#collectFind').click()}});
 $('#scanStop').addEventListener('click',stopScan);
 document.addEventListener('click',e=>{if(!e.target.closest('#sugg')&&!e.target.closest('#name')&&!e.target.closest('#phone'))$('#sugg').classList.add('hidden')});
 
@@ -303,9 +353,11 @@ $('#readyForm').addEventListener('submit',async e=>{
     if(error) throw new Error(error.message);
     const r=await fn({action:'ready',order_id:order.id});
     const first=$('#name').value.trim().split(/\s+/).filter(w=>!/^(mr|mrs|ms|miss|mx|dr)\.?$/i.test(w))[0]||'customer';
-    if(r.status==='sent') toast(`Texted ${first} – order #${order.ref}`);
-    else toast(`Order #${order.ref} saved, but the text didn't send: ${r.error}`,true);
-    e.target.reset();$('#ticket').focus();load();
+    const d=$('#readyDone');d.classList.toggle('bad',r.status!=='sent');
+    d.querySelector('.tick').textContent=r.status==='sent'?'✓':'!';
+    $('#doneMsg').innerHTML=r.status==='sent'?`<b>${esc(first.charAt(0).toUpperCase()+first.slice(1).toLowerCase())}</b> has been texted.<br><span class="hint">Ticket #${esc(order.ref)} is on the waiting list.</span>`
+      :`Ticket #${esc(order.ref)} is saved, but <b>the text didn't send</b>.<br><span class="hint">${esc(r.error||'')}</span>`;
+    view('done');load();
   }catch(err){toast(err.message,true)}
   b.disabled=false;b.textContent='Text customer it\'s ready';
 });
@@ -335,20 +387,20 @@ function renderWaiting(){
     const rem=o.reminder2_at?' · 2 reminders sent':o.reminder1_at?' · 1 reminder sent':'';
     return `<div class="item"><div><span class="who">${esc(o.customers?.name)}</span> <span class="meta">#${esc(o.ref)}</span>${age}
       <div class="meta">${esc(fmtPhone(o.customers?.phone))}${detail(o)}${rem}</div></div>
-      <div class="acts"><button class="btn ghost" data-resend="${o.id}">Text again</button><button class="btn ok" data-collect="${o.id}">Collected</button></div></div>`;
+      <div class="acts"><button class="btn ghost" data-resend="${o.id}">Text again</button><button class="btn ok" data-collect="${o.id}" data-ref="${esc(o.ref)}">Collected</button></div></div>`;
   }).join('')||`<p class="empty">${q?'No match.':'No orders waiting. Nice!'}</p>`;
 }
 $('#search').addEventListener('input',renderWaiting);
 $('#waiting').addEventListener('click',async e=>{
   const c=e.target.closest('[data-collect]'),r=e.target.closest('[data-resend]');
-  if(c){c.disabled=true;const {error}=await sb.from('orders').update({status:'collected',collected_at:new Date().toISOString()}).eq('id',c.dataset.collect);
-    if(error){toast(error.message,true);c.disabled=false}else{toast('Marked as collected');load()}}
+  if(c){c.disabled=true;await markCollected(c.dataset.collect,c.dataset.ref);c.disabled=false}
+  if(r&&!r.dataset.sure){r.dataset.sure='1';r.textContent='Tap again to send';setTimeout(()=>{if(r.isConnected){delete r.dataset.sure;r.textContent='Text again'}},4000);return}
   if(r){r.disabled=true;try{const x=await fn({action:'resend',order_id:r.dataset.resend});toast(x.status==='sent'?'Text sent again':'Didn\'t send: '+x.error,x.status!=='sent');load()}catch(err){toast(err.message,true)}r.disabled=false}
 });
 
 /* ---------- scan to collect ---------- */
 function showCollect(num){
-  const o=waitingData.find(x=>x.ref===String(num));const card=$('#collectCard');
+  const o=waitingData.find(x=>x.ref===String(num));const card=$('#collectCard');$('#collectTicket').value=num;
   if(!o){card.classList.remove('hidden');card.innerHTML=`<p style="margin:0 0 6px"><b>Ticket #${esc(num)}</b> wasn't marked ready in the app.</p>
     <p class="hint" style="margin:0 0 12px">Customer collecting now? Copy their name and mobile from the ticket so it's recorded and they get the thank-you text.</p>
     <form id="rcForm" autocomplete="off"><input type="hidden" id="rcTicket" value="${esc(num)}">
@@ -361,22 +413,29 @@ function showCollect(num){
     card.querySelector('#rcForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('[type=submit]');b.disabled=true;
       const {error}=await sb.rpc('record_collected',{p_ticket:$('#rcTicket').value,p_name:$('#rcName').value,p_phone:$('#rcPhone').value});
       if(error){toast(error.message,true);b.disabled=false;return}
-      card.classList.add('hidden');toast('Collection recorded');load()});
+      view('home');toast('Collection recorded');load()});
     card.scrollIntoView({block:'nearest'});return}
   const pay=o.amount>0?`<div style="font-size:1.6rem;font-weight:700;margin:6px 0">£${Number(o.amount).toFixed(2)} to pay</div>`:'<div class="meta" style="margin:6px 0">Nothing to pay</div>';
   card.classList.remove('hidden');
   card.innerHTML=`<div class="meta">Ticket #${esc(o.ref)}${o.pieces?' · '+o.pieces+' pcs':''} · waiting ${days(o.ready_at)===0?'since today':days(o.ready_at)+' day'+(days(o.ready_at)>1?'s':'')}</div>
     <div class="who" style="font-size:1.2rem">${esc(o.customers?.name)}</div>${pay}
-    <div class="acts" style="justify-content:flex-start"><button class="btn ok big" data-cc="yes" data-id="${o.id}" style="width:auto">Mark collected</button><button class="btn ghost" data-cc="close">Cancel</button></div>`;
+    <div class="done" style="padding:0;text-align:left"><div class="acts"><button class="btn big" data-cc="yes" data-id="${o.id}" data-ref="${esc(o.ref)}">Hand over and mark collected</button><button class="btn ghost" data-cc="close">Cancel</button></div></div>`;
   card.scrollIntoView({block:'nearest'});
 }
-$('#collectScan').addEventListener('click',()=>{$('#collectCard').classList.add('hidden');startScan($('#collectHost'),showCollect)});
 $('#collectCard').addEventListener('click',async e=>{const b=e.target.closest('[data-cc]');if(!b)return;
-  if(b.dataset.cc==='close'){$('#collectCard').classList.add('hidden');return}
-  b.disabled=true;const {error}=await sb.from('orders').update({status:'collected',collected_at:new Date().toISOString()}).eq('id',b.dataset.id).eq('status','ready');
-  if(error){toast(error.message,true);b.disabled=false;return}
-  $('#collectCard').classList.add('hidden');toast('Marked as collected');load();
+  if(b.dataset.cc==='close'){view('home');return}
+  b.disabled=true;await markCollected(b.dataset.id,b.dataset.ref);
 });
+
+async function markCollected(id,ref){
+  const {error}=await sb.from('orders').update({status:'collected',collected_at:new Date().toISOString()}).eq('id',id).eq('status','ready');
+  if(error){toast(error.message,true);return false}
+  view('home');load();
+  toast('Ticket #'+ref+' collected',false,{label:'Undo',fn:async()=>{
+    const {error:e2}=await sb.from('orders').update({status:'ready',collected_at:null}).eq('id',id);
+    if(e2)toast(e2.message,true);else{toast('Undone. Ticket #'+ref+' is back on the waiting list');load()}}});
+  return true;
+}
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('nav [role=tab]').forEach(t=>t.addEventListener('click',()=>{
