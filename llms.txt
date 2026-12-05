@@ -1,10 +1,20 @@
 # Pictoflex Labs
 
-> Pictoflex Labs is a lean UK-based app development agency that builds websites, automations, AI receptionists, custom software and mobile apps for local businesses and founders. Based in Croydon, South London.
+> Pictoflex Labs builds bespoke agentic AI platforms for businesses: one system that brings a company's knowledge, tools and team together, with AI agents that answer questions, take actions and automate workflows. Based in Croydon, South London, working with businesses across the UK.
 
-Pictoflex Labs is a small, direct-to-founder studio (no account managers, no bloated overhead). Every project ships with a fixed price quoted upfront, weekly progress updates, and the client owns 100% of the resulting code, designs, and IP.
+## Main offer: bespoke AI agent platform
 
-## Services & Pricing
+- **Company brain**: an AI that answers questions from the business's own documents, procedures, price lists and past work, with sources, and role-based access.
+- **AI agents that take action**: enquiry triage, drafting quotes and replies, updating records, booking appointments and chasing overdue work, with approval steps for anything important.
+- **Connected tools**: email, calendars, Google Workspace, Microsoft 365, CRMs, accounting, booking and till systems, spreadsheets, WhatsApp and SMS; custom connections where needed.
+- **Team workspace**: tasks, handovers, approvals and a live dashboard for owners, on phone and desktop.
+- **Pricing**: one-off set-up fee plus a monthly plan, quoted in writing after a free 30-minute scoping call. Built on the client's own accounts; the client owns what is built. Starts with one agent on the biggest time drain, then expands.
+- **Examples**: clinics and pharmacies (repeat-prescription workflows, patient questions), estate and lettings agents (enquiry qualification, viewings), trades (quotes from site notes, job tracking), accountants and solicitors (document Q&A, client onboarding), hospitality and retail (orders, reviews), recruitment (applicant screening, interview booking).
+- **Built and running**: Pictoflex's own AI outreach agent (researches businesses, writes personalised audits, sends and tracks emails hourly); an operations system for a South London dry cleaner (barcode ticket scanning, order-ready texts, reminders, review requests).
+
+Pictoflex Labs is a small, direct-to-founder studio (no account managers, no bloated overhead). Every project has a fixed quote upfront and the client owns the result.
+
+## Other services & pricing
 
 - **MVP Development** — from £500, 4–6 weeks. Full-stack web application with user auth, dashboard, and core features, deployed and built to scale.
 - **Mobile App Development** — from £2,000, 8–12 weeks. iOS & Android from one Flutter codebase, published on the App Store and Google Play, with push notifications, integrations, payments, and App Store Optimisation.
@@ -40,7 +50,7 @@ Book a free 30-minute discovery call: https://calendly.com/pictoflexlabs/30min (
 
 ## Pages
 
-- [Homepage](https://pictoflexlabs.co.uk/): full service list, pricing, process, case study, testimonials, and FAQ.
+- [Homepage](https://pictoflexlabs.co.uk/): the bespoke AI agent platform, examples by industry, real systems built, process and FAQ.
 
 
 ## Solutions
