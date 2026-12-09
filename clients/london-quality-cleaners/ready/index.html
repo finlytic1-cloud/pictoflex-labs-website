@@ -322,12 +322,15 @@ function parseTicket(text){
   let name='';
   for(const raw of text.split('\n')){
     const l=raw.replace(/[^A-Za-z' .:-]/g,' ').replace(/\s+/g,' ').trim();
-    let x=l.match(/\b(MR|MRS|MS|MISS|DR|MX)\.?\s+([A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]+){0,2})/i);
+    let x=l.match(/\b(MR|MRS|MS|MISS|DR|MX)\.?\s+(?!(?:PCS|DUE|SVR|SHOP)\b)([A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]+){0,2})/i);
     if(x){name=x[2];break}
     x=l.match(/\b(?:name|customer|cust)\s*[:.-]?\s*([A-Za-z][A-Za-z'-]+(?:\s+[A-Za-z][A-Za-z'-]+){0,2})/i);
     if(x&&!/^(no|number|copy|receipt)$/i.test(x[1])){name=x[1];break}
   }
-  return {phone,name:name?tc(name.trim()):''};
+  // DryStream layout: "07903694756 - MR MUDASIR BAIG", and the name again in large print at the bottom
+  if(!name){const x=t.match(/0\s?7(?:[\s-]?\d){9}\s*[-–—]\s*([A-Za-z][A-Za-z' .-]{2,40})/);if(x)name=x[1].replace(/^(MR|MRS|MS|MISS|DR|MX)\.?\s+/i,'')}
+  const pc=t.match(/\bP\s?C\s?S\b[\s:.]*(\d{1,3})\b/i);
+  return {phone,name:name?tc(name.trim()):'',pieces:pc?parseInt(pc[1],10):null};
 }
 function prep(src){ // grey, bigger, sharper contrast: helps with faint till-roll print
   const sc=Math.min(2,2200/Math.max(src.width,1)),c=document.createElement('canvas');
@@ -345,6 +348,7 @@ async function readTicket(src){
     if(r.phone&&!$('#phone').value.trim())$('#phone').value=r.phone;
     if(r.phone&&!$('#name').value.trim()){const d=r.phone.replace(/\D/g,'').slice(1);const {data:c}=await sb.from('customers').select('name').ilike('phone','%'+d+'%').limit(1);if(c&&c[0])$('#name').value=c[0].name}
     if(r.name&&!$('#name').value.trim())$('#name').value=r.name;
+    if(r.pieces&&!$('#pieces').value)$('#pieces').value=r.pieces;
     const got=[r.phone&&'mobile',($('#name').value.trim())&&'name'].filter(Boolean);
     if(got.length===2){msg.textContent='Name and mobile filled in from the ticket. Check them before sending.';$('#pieces').focus()}
     else{msg.className='ocr warn';msg.textContent=(got.length?'Got the '+got[0]+'. ':'')+'Couldn\'t read '+(got.length?'the rest':'the name and mobile')+'. Tap Photo with the ticket flat and well lit, or type it in.';(r.phone?$('#name'):$('#phone')).focus()}
