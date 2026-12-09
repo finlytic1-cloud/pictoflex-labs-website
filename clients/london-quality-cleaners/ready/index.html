@@ -80,6 +80,7 @@ nav button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
 .login{max-width:420px;margin:8vh auto 0}
 ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
 .tk{display:flex;gap:8px}.tk input{flex:1;min-width:0}.tk .btn{white-space:nowrap}
+.ocr{margin:-4px 0 12px;padding:10px 12px;border-radius:10px;background:#eef6ff;color:#0b3a66;font-size:.92rem}.ocr.warn{background:#fff4e5;color:#7a4300}
 .scanner{margin:-4px 0 14px}.scanner video{width:100%;max-height:260px;object-fit:cover;border-radius:10px;background:#000;display:block}
 .actions2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .act{appearance:none;border:0;border-radius:16px;padding:22px 16px;text-align:left;cursor:pointer;background:var(--teal);color:#fff;display:flex;flex-direction:column;gap:6px;min-height:132px;justify-content:flex-end}
@@ -138,10 +139,12 @@ ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
       <div class="bar"><h2>Order ready</h2><button class="btn ghost" type="button" data-home>Back</button></div>
       <div class="field"><label for="ticket">Ticket number</label>
         <div class="tk"><input id="ticket" inputmode="numeric" pattern="[0-9 ]*" required placeholder="e.g. 13152">
-        <button class="btn" id="scanBtn" type="button">Scan</button></div></div>
+        <button class="btn" id="scanBtn" type="button">Scan</button>
+        <label class="btn ghost" for="tkPhoto" style="cursor:pointer">Photo</label><input id="tkPhoto" type="file" accept="image/*" capture="environment" hidden></div></div>
       <div id="scanner" class="scanner hidden"><video id="scanVideo" playsinline muted></video>
         <p class="hint">Point the camera at the barcode on the ticket.</p>
         <button class="btn ghost" id="scanStop" type="button">Cancel</button></div>
+      <p id="ocrMsg" class="ocr hidden" role="status"></p>
       <div class="field"><label for="phone">Mobile</label>
         <input id="phone" type="tel" inputmode="tel" required placeholder="07123 456789">
         <div id="sugg" class="sugg hidden" role="listbox"></div></div>
@@ -150,11 +153,11 @@ ol{padding-left:20px;margin:6px 0 14px}ol li{margin-bottom:6px}
       <div class="row2">
         <div class="field"><label for="pieces">Pieces <span class="req">(optional)</span></label>
           <input id="pieces" type="number" inputmode="numeric" min="1" max="999" placeholder="15"></div>
-        <div class="field"><label for="amount">To pay <span class="req">(optional)</span></label>
+        <div class="field"><label for="amount">To pay <span class="req">(for the counter, never in the text)</span></label>
           <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="£0 if paid"></div>
       </div>
       <button class="btn big" id="readyBtn" type="submit">Text customer it's ready</button>
-      <p class="hint">Copy these from the ticket. Type the mobile first: if they've been before, tap their name to fill it in.</p>
+      <p class="hint">Scanning reads the ticket number, then the name and mobile printed on the ticket. Always check them. Not filled in? Tap Photo and hold the ticket flat, or type the mobile: regulars fill in by themselves.</p>
     </form>
 
     <div id="readyDone" class="card done hidden">
@@ -283,8 +286,8 @@ function view(v){
   $('#collectPanel').classList.toggle('hidden',v!=='collect');
   if(v!=='home') window.scrollTo({top:0});
 }
-function openReady(){$('#readyForm').reset();$('#sugg').classList.add('hidden');view('ready');
-  startScan(null,num=>{$('#ticket').value=num;toast('Ticket #'+num+' scanned');$('#phone').focus()})}
+function openReady(){$('#readyForm').reset();$('#sugg').classList.add('hidden');$('#ocrMsg').classList.add('hidden');view('ready');ocrWorker().catch(()=>{});
+  startScan(null,(num,snap)=>{$('#ticket').value=num;toast('Ticket #'+num+' scanned');readTicket(snap)})}
 function openCollect(){$('#collectTicket').value='';$('#collectCard').classList.add('hidden');view('collect');startScan($('#collectHost'),showCollect)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))view('home')});
 
@@ -304,6 +307,54 @@ async function suggest(q){
 }
 ['#name','#phone'].forEach(id=>$(id).addEventListener('input',e=>{clearTimeout(suggT);suggT=setTimeout(()=>suggest(e.target.value),200)}));
 $('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#name').value=b.dataset.n;$('#phone').value=b.dataset.p;$('#sugg').classList.add('hidden');$('#pieces').focus()});
+
+
+/* ---------- read name + mobile printed on the ticket (on the phone, free) ---------- */
+let ocrW=null,ocrP=null;
+function loadTess(){return window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>no(new Error('Text reader failed to load'));document.head.appendChild(s)})}
+function ocrWorker(){if(ocrW)return Promise.resolve(ocrW);if(!ocrP)ocrP=loadTess().then(()=>Tesseract.createWorker('eng')).then(w=>ocrW=w).catch(e=>{ocrP=null;throw e});return ocrP}
+const tc=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\bMc([a-z])/g,(m,c)=>'Mc'+c.toUpperCase());
+function parseTicket(text){
+  let t=text;for(let i=0;i<4;i++)t=t.replace(/[Oo](?=[\dOo]*\d)|(?<=\d[Oo]*)[Oo]/g,'0');t=t.replace(/[Il|](?=\d{2})/g,'1');
+  let phone='';
+  const m=t.match(/(?:\+?\s?44\s?\(?0?\)?\s?7|\b07)(?:[\s-]?\d){9}/);
+  if(m){let d=m[0].replace(/\D/g,'');if(d.startsWith('44'))d='0'+d.slice(2);if(d.startsWith('00'))d=d.slice(1);if(/^07\d{9}$/.test(d))phone=d.slice(0,5)+' '+d.slice(5)}
+  let name='';
+  for(const raw of text.split('\n')){
+    const l=raw.replace(/[^A-Za-z' .:-]/g,' ').replace(/\s+/g,' ').trim();
+    let x=l.match(/\b(MR|MRS|MS|MISS|DR|MX)\.?\s+([A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]+){0,2})/i);
+    if(x){name=x[2];break}
+    x=l.match(/\b(?:name|customer|cust)\s*[:.-]?\s*([A-Za-z][A-Za-z'-]+(?:\s+[A-Za-z][A-Za-z'-]+){0,2})/i);
+    if(x&&!/^(no|number|copy|receipt)$/i.test(x[1])){name=x[1];break}
+  }
+  return {phone,name:name?tc(name.trim()):''};
+}
+function prep(src){ // grey, bigger, sharper contrast: helps with faint till-roll print
+  const sc=Math.min(2,2200/Math.max(src.width,1)),c=document.createElement('canvas');
+  c.width=Math.round(src.width*sc);c.height=Math.round(src.height*sc);
+  const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.6)';x.drawImage(src,0,0,c.width,c.height);return c}
+async function readTicket(src){
+  const msg=$('#ocrMsg');
+  if($('#phone').value.trim()&&$('#name').value.trim())return;
+  msg.className='ocr';msg.textContent='Reading the name and mobile on the ticket…';
+  try{
+    const w=await ocrWorker();
+    const {data}=await w.recognize(prep(src));
+    const r=parseTicket(data.text||'');
+    if(!$('#ticket').value){const tk=(data.text||'').match(/(?:ticket|order|no\.?|#)\s*[:.]?\s*(\d{4,7})/i);if(tk)$('#ticket').value=tk[1]}
+    if(r.phone&&!$('#phone').value.trim())$('#phone').value=r.phone;
+    if(r.phone&&!$('#name').value.trim()){const d=r.phone.replace(/\D/g,'').slice(1);const {data:c}=await sb.from('customers').select('name').ilike('phone','%'+d+'%').limit(1);if(c&&c[0])$('#name').value=c[0].name}
+    if(r.name&&!$('#name').value.trim())$('#name').value=r.name;
+    const got=[r.phone&&'mobile',($('#name').value.trim())&&'name'].filter(Boolean);
+    if(got.length===2){msg.textContent='Name and mobile filled in from the ticket. Check them before sending.';$('#pieces').focus()}
+    else{msg.className='ocr warn';msg.textContent=(got.length?'Got the '+got[0]+'. ':'')+'Couldn\'t read '+(got.length?'the rest':'the name and mobile')+'. Tap Photo with the ticket flat and well lit, or type it in.';(r.phone?$('#name'):$('#phone')).focus()}
+  }catch(e){msg.className='ocr warn';msg.textContent='Couldn\'t read the ticket here. Type the name and mobile in.'}
+}
+$('#tkPhoto').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;stopScan();
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(img.src);
+    if(window.ZXing&&!$('#ticket').value){try{const h=new Map();h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.CODE_39,ZXing.BarcodeFormat.CODE_128]);h.set(ZXing.DecodeHintType.TRY_HARDER,true);const rd=new ZXing.MultiFormatReader();rd.setHints(h);const n=rd.decodeWithState(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c)))).getText().replace(/\D/g,'');if(n)$('#ticket').value=n}catch(_){}}
+    $('#phone').value=$('#phone').value;readTicket(c)};
+  img.src=URL.createObjectURL(f)});
 
 /* ---------- scan ticket barcode (Code 39) ---------- */
 let scanStream=null,scanTimer=null;
@@ -330,11 +381,12 @@ async function startScan(host,onNum){
       let num='';
       try{num=reader.decodeWithState(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)))).getText().replace(/\D/g,'')}catch(_){return}
       if(!num) return;
-      stopScan();navigator.vibrate&&navigator.vibrate(80);onNum(num);
+      const snap=document.createElement('canvas');snap.width=cv.width;snap.height=cv.height;snap.getContext('2d').drawImage(cv,0,0);
+      stopScan();navigator.vibrate&&navigator.vibrate(80);onNum(num,snap);
     },250);
   }catch(err){stopScan();toast(/Permission|NotAllowed/i.test(String(err&&err.name)+String(err&&err.message))?'Allow camera access to scan, or type the number.':(err.message||'Camera not available. Type the number instead.'),true)}
 }
-$('#scanBtn').addEventListener('click',()=>startScan(null,num=>{$('#ticket').value=num;toast('Ticket #'+num+' scanned');$('#phone').focus()}));
+$('#scanBtn').addEventListener('click',()=>startScan(null,(num,snap)=>{$('#ticket').value=num;toast('Ticket #'+num+' scanned');readTicket(snap)}));
 $('#goReady').addEventListener('click',openReady);
 $('#goCollect').addEventListener('click',openCollect);
 $('#nextReady').addEventListener('click',openReady);
