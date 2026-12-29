@@ -1,0 +1,19 @@
+/* Pictoflex Labs, light theme. Loaded after site.css on our own pages only. */
+:root{--bg:#fff;--surface:#fff;--surface-2:#f4f3f8;--border:#dfdde8;--text:#17151f;--text-muted:#565264;--accent:#5b21b6;--accent-light:#5b21b6;--accent-glow:#f1edfb;--green:#15803d;--gradient:#5b21b6;--tape:#ffce1f;--head:'Bricolage Grotesque','Inter',sans-serif}
+h1,h2,h3,.logo{font-family:var(--head)}
+nav,nav.scrolled{background:rgba(255,255,255,.94)!important;box-shadow:none!important;border-bottom-color:var(--border)!important}
+.dropdown-inner{box-shadow:0 16px 40px rgba(23,21,31,.12)}
+.page-hero{background:var(--surface-2);padding-bottom:56px;margin-bottom:24px}.page-hero::before,.blob,.cta-section::before{display:none!important}
+.page-hero h1{letter-spacing:-.025em}.sub-h{letter-spacing:-.02em}
+.section-label,.drop-group h5,.footer-cols h5{text-transform:none;letter-spacing:0;font-size:.95rem}
+.page-hero .section-label,.section.tight .section-label{display:none}
+.nav-cta,.btn-primary,.steps-strip .num,.plan .tag{color:#fff!important}
+.btn-primary:hover{box-shadow:none;background:#4c1d95}
+.btn-secondary{background:#fff}
+.note-box{background:var(--surface-2)}
+.cta-section{background:var(--surface-2)}
+.problem{border-left:1px solid var(--border)}
+a:focus-visible,button:focus-visible,.faq-question:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:768px){.nav-links.active{background:#fff!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.note-box a,.card p a{color:var(--accent)}

@@ -1,57 +1,24 @@
 # Pictoflex Labs
 
-> Pictoflex Labs builds bespoke agentic AI platforms for businesses: one system that brings a company's knowledge, tools and team together, with AI agents that answer questions, take actions and automate workflows. Based in Croydon, South London, working with businesses across the UK.
+> Pictoflex Labs, in Croydon, South London, sets up the Revenue Recovery System for UK kitchen, bathroom, extension and renovation firms. It answers new enquiries, texts back missed calls, follows up quotes, books visits and sends the owner a weekly report. It also builds websites and handles Google profiles for small local businesses.
 
-## Main offer: bespoke AI agent platform
+## Main offer: Revenue Recovery System
 
-- **Company brain**: an AI that answers questions from the business's own documents, procedures, price lists and past work, with sources, and role-based access.
-- **AI agents that take action**: enquiry triage, drafting quotes and replies, updating records, booking appointments and chasing overdue work, with approval steps for anything important.
-- **Connected tools**: email, calendars, Google Workspace, Microsoft 365, CRMs, accounting, booking and till systems, spreadsheets, WhatsApp and SMS; custom connections where needed.
-- **Team workspace**: tasks, handovers, approvals and a live dashboard for owners, on phone and desktop.
-- **Pricing**: one-off set-up fee plus a monthly plan, quoted in writing after a free 30-minute scoping call. Built on the client's own accounts; the client owns what is built. Starts with one agent on the biggest time drain, then expands.
-- **Examples**: clinics and pharmacies (repeat-prescription workflows, patient questions), estate and lettings agents (enquiry qualification, viewings), trades (quotes from site notes, job tracking), accountants and solicitors (document Q&A, client onboarding), hospitality and retail (orders, reviews), recruitment (applicant screening, interview booking).
-- **Built and running**: Pictoflex's own AI outreach agent (researches businesses, writes personalised audits, sends and tracks emails hourly); an operations system for a South London dry cleaner (barcode ticket scanning, order-ready texts, reminders, review requests).
+- Replies to each new enquiry straight away and asks two useful questions.
+- Texts back missed callers and tells the owner to ring.
+- Follows up each quote up to three times, on days 2, 5 and 10, and stops when the customer replies.
+- Offers visit times, confirms them and sends a reminder the evening before.
+- Weekly report counted from the log. No promise of extra sales.
+- Set-up fee plus a monthly fee, three-month initial term, agreed in writing. Working target of three weeks to go live.
+- Demo with a made-up firm: https://pictoflexlabs.co.uk/demo/
 
-Pictoflex Labs is a small, direct-to-founder studio (no account managers, no bloated overhead). Every project has a fixed quote upfront and the client owns the result.
+## Small businesses
 
-## Other services & pricing
-
-- **MVP Development** — from £500, 4–6 weeks. Full-stack web application with user auth, dashboard, and core features, deployed and built to scale.
-- **Mobile App Development** — from £2,000, 8–12 weeks. iOS & Android from one Flutter codebase, published on the App Store and Google Play, with push notifications, integrations, payments, and App Store Optimisation.
-- **Websites & Landing Pages** — from £50, 1–2 weeks. Mobile-first, SEO-optimised, fast-loading, with analytics/conversion tracking and optional CMS integration.
-- **AI Automation & AI Receptionists** — from £149/month, live in days. Custom AI chatbots and assistants, workflow/process automation, data processing and analysis, API integrations.
-- **Growth & Maintenance Retainer** — ongoing monthly plan after launch: bug fixes, new feature development, performance monitoring, priority response time.
-
-## For Local Businesses
-
-- **Websites & online booking** — quick fixes from £150 (3 days), new sites, booking with deposits and reminders, Google Business Profile.
-- **Automations** — from £79/month: instant enquiry replies, quote follow-ups, missed-call texts, appointment reminders, review requests.
-- **AI receptionist & assistants** — from £149/month (30-day trial): answers calls when busy or closed, books appointments, sends call summaries.
-- **Custom software** — client portals, job tracking, dashboards; priced after a scoping call.
-
-## Tech Stack
-
-Flutter (mobile, single codebase for iOS & Android), Node.js/Express (backends), React or plain HTML/CSS (websites), MongoDB or PostgreSQL (databases).
-
-## Process
-
-1. **Discovery Call** — 30-minute free call to scope the idea, timeline, cost, and approach.
-2. **Quote & Plan** — fixed-price quote and feature list, approved before development starts.
-3. **Build & Review** — weekly sprints with visible progress and client feedback.
-4. **Launch & Support** — deployment, app store publishing, handover, and an optional maintenance retainer.
-
-## Case Study: YUMO
-
-Pictoflex Labs built YUMO, an AI-powered finance app for UK freelancers and side hustlers. It tracks income, expenses, invoices, inventory, and net worth, and integrates with Stripe, Shopify, and eBay. Published on both the App Store and Google Play. Built with Flutter, Node.js, MongoDB, Stripe, and RevenueCat.
+- Websites from £350, Google Business Profile setup £150, monthly plans from £50. See https://pictoflexlabs.co.uk/pricing/
 
 ## Contact
 
-Book a free 30-minute discovery call: https://calendly.com/pictoflexlabs/30min (or https://calendly.com/pictoflexlabs)
-
-## Pages
-
-- [Homepage](https://pictoflexlabs.co.uk/): the bespoke AI agent platform, examples by industry, real systems built, process and FAQ.
-
+Book a free 30-minute call: https://calendly.com/pictoflexlabs/30min
 
 ## Solutions
 - [Websites](https://pictoflexlabs.co.uk/solutions/websites/): Fast, mobile-first sites that turn visitors into bookings.

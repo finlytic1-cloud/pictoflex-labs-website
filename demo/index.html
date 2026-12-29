@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try the Revenue Recovery System | Pictoflex Labs</title>
+<meta name="description" content="Try the follow-up system yourself: send an evening enquiry, miss a call, send a quote and see what the customer and the owner get. Made-up firm, nothing is sent."><link rel="canonical" href="https://pictoflexlabs.co.uk/demo/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181d);--ink:light-dark(#1b2026,#f1f2f3);--mut:light-dark(#59626d,#a9b1ba);--line:light-dark(#dfe2e6,#333941);--tape:#ffce1f;--tapeink:#1b2026;--tile:light-dark(#e9eef3,#20262d);--red:light-dark(#c4321c,#ff8a73);--blue:light-dark(#1f5f94,#8cc4f2);--card:light-dark(#ffffff,#1c2127)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:26px}
+.w{max-width:1160px;margin:auto;padding:0 18px}button,input{font:600 16px Barlow,system-ui,sans-serif;color:inherit}
+button{min-height:44px;border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:8px 14px;cursor:pointer}button:disabled{opacity:.4;cursor:default}button.go{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+small,.mut{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div style="background:#17151f;color:#fff;font:500 15px/1.4 Barlow,system-ui,sans-serif;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="/" style="color:#fff;padding:6px 0">Pictoflex Labs</a><a href="https://calendly.com/pictoflexlabs/30min" target="_blank" rel="noopener" style="background:#ffce1f;color:#17151f;font-weight:600;padding:9px 16px;border-radius:8px;text-decoration:none">Book a 30-minute call</a></div>
+<style>header{background:var(--tape);color:var(--tapeink);padding:26px 0 20px;border-bottom:14px solid;border-image:repeating-linear-gradient(90deg,#1b2026 0 2px,#ffce1f 2px 14px) 14}header h1{font-size:clamp(34px,6vw,54px);max-width:22ch}header p{max-width:62ch;margin:10px 0 0;font-size:17px;font-weight:500}</style>
+<header><div class="w"><h1>Every enquiry answered, every quote followed up</h1><p>This is the Pictoflex Revenue Recovery System running for Maple Row Kitchens, a made-up firm. Press the buttons and watch what the customer gets and what the owner is told.</p></div></header>
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}.bar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.clock{margin-right:auto;font-size:22px}.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}</style>
+<div class="bar"><div class="w"><span class="clock num" id="clock"></span><button id="hour">1 hour later</button><button id="day">Next day</button></div></div>
+<main class="w">
+<div class="acts"><button class="go" id="enq">Evening enquiry</button><button class="go" id="miss">Missed call</button><button class="go" id="quote">Send a quote</button><button class="go" id="visit">Book a visit</button></div>
+<p class="mut" id="hint" role="status"></p>
+<style>.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start;margin:10px 0 28px}.phone{border:10px solid var(--ink);border-radius:34px;background:var(--tile);overflow:hidden;display:grid;grid-template-rows:auto 330px auto}.phone>div:first-child{background:var(--card);padding:12px 16px;border-bottom:1px solid var(--line)}#msgs{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}.m{max-width:84%;padding:9px 13px;border-radius:14px;overflow-wrap:anywhere}.m small{display:block;font-size:13px}.in{align-self:flex-end;background:var(--blue);color:var(--bg)}.in small{color:inherit}.out{align-self:flex-start;background:var(--card);border:1px solid var(--line)}.sys{align-self:center;text-align:center;color:var(--mut);font-size:14px}.say{background:var(--card);padding:10px;border-top:1px solid var(--line)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chips button{min-height:40px;padding:6px 11px;border-width:1px;font-size:14px;border-radius:20px}.say form{display:flex;gap:6px}.say input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--bg);font-weight:400}.row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.row>div{flex:1}.row input{width:22px;height:22px;flex:none;accent-color:var(--ink)}#people{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}#people button{text-align:left;border-width:1px;border-color:var(--line)}#people button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -4px var(--tape)}#people small{display:block;font-weight:400}@media(max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="stage"><section aria-label="The customer's phone"><div class="phone"><div><b id="pname"></b><br><small>What the customer sees</small></div><div id="msgs" tabindex="0" aria-live="polite"></div><div class="say"><div class="chips" id="chips"></div><form id="f"><input id="say" aria-label="Reply as the customer" placeholder="Reply as the customer" autocomplete="off"><button>Send</button></form></div></div></section>
+<section><h2>Customers</h2><div id="people"></div><h2>What the owner is asked to do</h2><div id="tasks"></div></section></div>
+<style>.tapewrap{background:var(--tile);margin:0 -18px;padding:22px 18px}.tape{position:relative;height:104px;margin-top:14px;background:var(--tape);color:var(--tapeink);border-radius:4px;overflow:hidden}.tape i{position:absolute;top:0;width:2px;background:var(--tapeink);height:16px}.tape b{position:absolute;top:18px;font:600 15px "Barlow Condensed",sans-serif;transform:translateX(-50%)}.tape span{position:absolute;bottom:10px;transform:translateX(-50%);padding:5px 9px;border-radius:4px;font:600 14px/1.15 Barlow,sans-serif;background:#1b2026;color:#fff;text-align:center;max-width:92px}.tape span.plan{background:#fff;color:#1b2026;box-shadow:inset 0 0 0 2px #1b2026}.tape span.off{background:transparent;color:#1b2026;text-decoration:line-through;box-shadow:inset 0 0 0 1px #1b2026}.tape u{position:absolute;top:0;bottom:0;width:4px;background:#c4321c}</style>
+<section class="tapewrap"><h2 id="th">Quote follow-up</h2><p class="mut" id="tt" style="margin:6px 0 0"></p><div class="tape" id="tape" role="img"></div></section>
+<style>.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px 18px;margin:16px 0 8px}.figs .num{font-size:46px;display:block}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px;margin:30px 0}#log{max-height:330px;overflow-y:auto;border-top:1px solid var(--line);margin-top:12px}#log .row{padding:8px 0}#log small{width:104px;flex:none}.sw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button[aria-pressed=true].warn{background:var(--red);border-color:var(--red);color:var(--bg)}.limits{border-top:2px solid var(--ink);padding:18px 0 40px;max-width:70ch}@media(min-width:900px){.figs{grid-template-columns:repeat(4,1fr)}}</style>
+<section style="margin-top:30px"><h2>The owner's weekly report</h2><p class="mut" style="margin:6px 0 0">Counted from what happened in this demo. These aren't results from a real firm.</p><div class="figs" id="figs"></div></section>
+<div class="two"><section><h2>Everything is recorded</h2><div id="log" tabindex="0"></div></section>
+<section><h2>Try to break it</h2><p>A system that texts your customers has to fail safely. Switch these on, then make something happen.</p><div class="sw"><button class="warn" id="pause" aria-pressed="false">Pause everything</button><button class="warn" id="down" aria-pressed="false">Text service down</button><button id="reset">Start again</button></div><p>Reply "STOP" as the customer and no more messages go out. The same form arriving twice is answered once. If a text fails three times, the owner is told to ring.</p></section></div>
+<section class="limits"><h2>What this demo is</h2><p>These are the rules a live setup would follow. The firm and customers are made up, and nothing here is texted or emailed to anyone. In a live setup the texts go through a phone provider, the wording is yours to approve, and quotes come from the software you already use where it can connect.</p><p>It doesn't promise more sales. It makes sure nobody is forgotten, and shows you the numbers so you can judge it.</p></section>
+</main>
+<script>/* Revenue Recovery System rules engine. No network, no real messages: the host page decides what "send" means.
+   Every action has a key, so the same event arriving twice does nothing the second time. */
+function RRS(opts) {
+  const MIN = 6e4, DAY = 864e5;
+  const S = { now: opts.now, paused: false, down: false, n: 0, people: [], msgs: [], quotes: [], visits: [], queue: [], log: [], tasks: [], seen: {} };
+  const W = Object.assign({
+    enquiry: "Hi {first}, thanks for asking {firm} about your {job}. {who} will call you {when}. To help us get going, roughly how big is the room, and when would you like it done? Reply STOP to opt out.",
+    missed: "Hi, sorry we missed your call, we're probably on a job. It's {firm}. Text us what you need and we'll ring you back {when}. Reply STOP to opt out.",
+    follow1: "Hi {first}, it's {who} at {firm}. Did the quote for your {job} come through all right? Happy to go through anything in it. Reply STOP to opt out.",
+    follow2: "Hi {first}, just checking whether you've had a chance to look at the {job} quote. Is there anything you'd like changed? Reply STOP to opt out.",
+    follow3: "Hi {first}, last message from me about the {job} quote. Shall I keep it open for you, or close it? Either is fine. Reply STOP to opt out.",
+    visit: "Hi {first}, you're booked in for {slot}. Reply CHANGE if you need another time.",
+    remind: "Hi {first}, a reminder that {who} is visiting tomorrow at {time} to measure up. Reply CHANGE if that no longer works.",
+    stop: "You won't get any more messages from us about this. Thanks, {firm}."
+  }, opts.words || {});
+  const R = Object.assign({ firm: "", owner: "", open: 8, close: 18, follow: [2, 5, 10], sundays: false }, opts.rules || {});
+  const D = t => new Date(t), at = (t, h, m) => { const d = D(t); d.setHours(h, m || 0, 0, 0); return +d; };
+  const person = id => S.people.find(p => p.id === id), quote = id => S.quotes.find(q => q.id === id), id = p => p + (++S.n);
+  const note = (type, text, who, extra) => S.log.push(Object.assign({ t: S.now, type, text, who }, extra));
+  const working = t => { let d = D(t); while (d.getDay() === 0 && !R.sundays) d = D(+d + DAY); return +d; };
+  const open = t => { const h = D(t).getHours(); return h >= R.open && h < R.close && (R.sundays || D(t).getDay() !== 0); };
+  function when() {
+    if (open(S.now) && D(S.now).getHours() < R.close - 1) return "within the hour";
+    const today = D(S.now).getHours() < R.open && working(S.now) === S.now;
+    const d = today ? S.now : working(S.now + DAY);
+    return today ? "this morning" : d - S.now < 1.5 * DAY ? "tomorrow morning" : "on " + D(d).toLocaleDateString("en-GB", { weekday: "long" }) + " morning";
+  }
+  const clock = t => D(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const slotText = t => D(t).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + " at " + clock(t);
+  const fill = (k, p, x) => W[k].replace(/\{(\w+)\}/g, (_, w) => ({ first: (p.name || "").split(" ")[0], firm: R.firm, who: R.owner, job: p.job || "job", when: when() }[w]) ?? (x || {})[w] ?? "");
+  function queue(t, key, kind, pid, x) { if (S.seen[key]) return false; S.seen[key] = 1; S.queue.push(Object.assign({ t, key, kind, pid, tries: 0 }, x)); return true; }
+  function send(q) {      // rules are checked again at the moment of sending, not when it was planned
+    const p = person(q.pid), Q = q.qid && quote(q.qid), V = q.vid && S.visits.find(v => v.id === q.vid);
+    if (p.stopped && q.kind !== "stop") return note("held", "Not sent: " + p.name + " asked us to stop", p.id);
+    if (Q && Q.status !== "open") return;
+    if (V && V.status !== "booked") return;
+    if (S.paused && q.kind !== "stop") { S.queue.push(q); q.t = S.now + 30 * MIN; q.held = 1; return; }
+    if (S.down) {
+      if (++q.tries >= 3) { task("Text to " + p.name + " failed three times. Ring them instead.", p.id, "fail:" + q.key); return note("failed", "Message to " + p.name + " failed 3 times. You were told to ring.", p.id); }
+      q.t = S.now + 5 * MIN; S.queue.push(q); return note("retry", "Message to " + p.name + " didn't go. Trying again in 5 minutes.", p.id);
+    }
+    S.msgs.push({ t: S.now, pid: p.id, dir: "out", text: fill(q.kind, p, q.x), kind: q.kind });
+    if (Q) Q.sent++;
+    note("sent", { enquiry: "Answered " + p.name + "'s enquiry", missed: "Texted back the missed call from " + p.name, visit: "Confirmed " + p.name + "'s visit", remind: "Reminded " + p.name + " about the visit", stop: "Confirmed " + p.name + "'s opt-out" }[q.kind] || "Followed up " + p.name + "'s quote (" + q.kind.slice(-1) + " of " + R.follow.length + ")", p.id, { kind: q.kind });
+  }
+  function task(text, pid, key) { if (key && S.seen["task:" + key]) return; if (key) S.seen["task:" + key] = 1; S.tasks.push({ id: id("t"), t: S.now, text, pid, done: false }); }
+  function run() { for (let g = 0; g < 500; g++) { S.queue.sort((a, b) => a.t - b.t); if (!S.queue.length || S.queue[0].t > S.now) return; send(S.queue.shift()); } }
+  function find(phone, name) { return S.people.find(p => p.phone && p.phone === phone) || null; }
+  function add(o) { const p = { id: id("p"), name: o.name || "Unknown caller", phone: o.phone || "", job: o.job || "job", stopped: false, stage: "New", since: S.now }; S.people.push(p); return p; }
+  const endQuotes = (pid, status, why) => S.quotes.filter(q => q.pid === pid && q.status === "open").forEach(q => { q.status = status; q.why = why; q.closed = S.now; });
+
+  const api = {
+    S, R, W, person, slotText, clock,
+    enquiry(o) {
+      if (o.key && S.seen["in:" + o.key]) return null; if (o.key) S.seen["in:" + o.key] = 1;
+      let p = find(o.phone); if (!p) p = add(o); else if (o.name && p.name === "Unknown caller") { p.name = o.name; p.job = o.job || p.job; }
+      S.msgs.push({ t: S.now, pid: p.id, dir: "in", text: o.text || "I'd like a quote for a " + p.job + ".", via: "Website form" });
+      note("enquiry", "New enquiry from " + p.name, p.id); task("Ring " + p.name + " about the " + p.job, p.id, "ring:" + p.id + ":" + S.n);
+      queue(S.now, "enq:" + (o.key || p.id + ":" + S.n), "enquiry", p.id); run(); return p;
+    },
+    missed(o) {
+      if (o.key && S.seen["in:" + o.key]) return null; if (o.key) S.seen["in:" + o.key] = 1;
+      const p = find(o.phone) || add(o); S.msgs.push({ t: S.now, pid: p.id, dir: "call", text: "Missed call" }); note("missed", "Missed call from " + p.name, p.id);
+      task("Ring back " + p.name, p.id, "back:" + p.id + ":" + D(S.now).toDateString());
+      if (!p.textedBack || S.now - p.textedBack > DAY) { p.textedBack = S.now; queue(S.now, "miss:" + p.id + ":" + S.now, "missed", p.id); }     // one text a day, however often they ring
+      run(); return p;
+    },
+    quote(pid, amount) {
+      const p = person(pid); if (S.quotes.some(q => q.pid === pid && q.status === "open")) return null;
+      const q = { id: id("q"), pid, amount, t: S.now, status: "open", sent: 0, due: [] }; S.quotes.push(q); p.stage = "Quoted";
+      R.follow.forEach((d, i) => { const t = working(at(S.now + d * DAY, 10)); q.due.push(t); queue(t, "fol:" + q.id + ":" + i, "follow" + (i + 1), pid, { qid: q.id }); });
+      S.msgs.push({ t: S.now, pid, dir: "quote", text: "Quote sent: £" + amount.toLocaleString("en-GB") }); note("quote", "Quote sent to " + p.name, pid); return q;
+    },
+    slots() { const out = []; for (let d = 1; out.length < 3 && d < 14; d++) for (const h of [9, 14]) { const t = at(S.now + d * DAY, h); if (working(t) === t && !S.visits.some(v => v.status === "booked" && Math.abs(v.t - t) < 2 * 36e5) && out.length < 3) out.push(t); } return out; },
+    book(pid, t) {
+      const p = person(pid); if (p.stopped || S.visits.some(v => v.status === "booked" && Math.abs(v.t - t) < 2 * 36e5)) return null;
+      S.visits.filter(v => v.pid === pid && v.status === "booked").forEach(v => { v.status = "moved"; });
+      const v = { id: id("v"), pid, t, status: "booked" }; S.visits.push(v); if (p.stage === "New" || p.stage === "Talking") p.stage = "Visit booked"; note("visit", "Visit booked with " + p.name + ", " + slotText(t), pid);
+      queue(S.now, "vis:" + v.id, "visit", pid, { vid: v.id, x: { slot: slotText(t) } }); if (at(t - DAY, 17) > S.now) queue(at(t - DAY, 17), "rem:" + v.id, "remind", pid, { vid: v.id, x: { time: clock(t) } }); run(); return v;
+    },
+    reply(pid, text) {
+      const p = person(pid), s = " " + text.toLowerCase().replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ") + " "; S.msgs.push({ t: S.now, pid, dir: "in", text }); const has = r => r.test(s); let c;
+      if (/^\s*(stop|unsubscribe)\W*$/i.test(text) || has(/ (stop (texting|messaging|contacting)|unsubscribe|leave me alone|don'?t (contact|text|message)) /)) c = "stop";
+      else if (has(/ (change|reschedule|another time|can'?t make) /)) c = "change";
+      else if (has(/ (not (yet|now|ready|sure)|next (month|year)|later|few (weeks|months)|still thinking|need (more )?time|wait) /)) c = "later";
+      else if (has(/ (no thanks|no thank you|not interested|gone with|went with|someone else|too expensive|too much|over budget|cancel|close it) /)) c = "no";
+      else if (has(/ (yes please go ahead|go ahead|let'?s do it|happy to proceed|accept|book (me|us) in|when can you start|yes) /) && !text.includes("?")) c = "yes";
+      else c = "ask";
+      note("reply", p.name + " replied", pid, { cls: c });
+      if (c === "stop") { p.stopped = true; p.stage = "Opted out"; endQuotes(pid, "stopped", "Opted out"); S.visits.filter(v => v.pid === pid && v.status === "booked").forEach(() => task(p.name + " opted out but has a visit booked. Ring to check.", pid, "optv:" + pid)); queue(S.now, "stop:" + pid, "stop", pid); }
+      else if (c === "yes") { const had = S.quotes.some(q => q.pid === pid && q.status === "open"); endQuotes(pid, "accepted", ""); p.stage = had ? "Wants to go ahead" : "Talking"; task((had ? p.name + " wants to go ahead. Ring to agree a start date and deposit." : p.name + " said yes. Ring them."), pid); }
+      else if (c === "no") { endQuotes(pid, "lost", /expensive|too much|budget/i.test(text) ? "Price" : /gone with|went with|someone else/i.test(text) ? "Chose another firm" : "Not interested"); p.stage = "Lost"; }
+      else if (c === "later") { endQuotes(pid, "waiting", "Asked for more time"); p.stage = "Waiting"; task(p.name + " needs more time. Agree a date to speak.", pid); }
+      else if (c === "change") { S.visits.filter(v => v.pid === pid && v.status === "booked").forEach(v => { v.status = "change"; }); task(p.name + " needs a different visit time. Ring to rebook.", pid); }
+      else { endQuotes(pid, "talking", "They asked a question"); if (p.stage !== "Visit booked") p.stage = "Talking"; task("Answer " + p.name + ": \"" + text.slice(0, 80) + "\"", pid); }
+      run(); return c;
+    },
+    done(tid) { const t = S.tasks.find(x => x.id === tid); if (t) t.done = true; },
+    pause(on) { S.paused = on; note("switch", on ? "Paused: nothing will be sent" : "Running again"); if (!on) { S.queue.filter(q => q.held).forEach(q => { q.t = S.now; q.held = 0; }); run(); } },
+    outage(on) { S.down = on; note("switch", on ? "Text service down (test)" : "Text service working again"); },
+    skip(ms) { const end = S.now + ms; for (let g = 0; g < 2000; g++) { S.queue.sort((a, b) => a.t - b.t); if (!S.queue.length || S.queue[0].t > end) break; S.now = Math.max(S.now, S.queue[0].t); run(); } S.now = end; run(); },
+    report() {
+      const c = f => S.log.filter(f).length, k = x => c(e => e.type === "sent" && e.kind === x), qs = s => S.quotes.filter(q => q.status === s).length;
+      return { enquiries: c(e => e.type === "enquiry"), answered: k("enquiry"), missed: c(e => e.type === "missed"), textedBack: k("missed"), quotes: S.quotes.length, followUps: c(e => e.type === "sent" && /^follow/.test(e.kind)), replies: c(e => e.type === "reply"), ahead: qs("accepted"), lost: qs("lost"), waiting: qs("waiting") + qs("talking"), open: qs("open"), visits: S.visits.filter(v => v.status === "booked").length, optOuts: S.people.filter(p => p.stopped).length, failures: c(e => e.type === "failed") };
+    }
+  };
+  return api;
+}
+if (typeof module !== "undefined") module.exports = RRS;
+</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),H=36e5,DAY=864e5;
+const SAMPLE=[["Priya Shah","new kitchen","Hi, we're after a new kitchen in our semi. Can someone come and measure up?",12400],["Tom Ellis","bathroom","Looking for a price to redo our family bathroom.",6800],["Grace Obi","kitchen extension","We're thinking about a side extension with a new kitchen. Do you do both?",38500],["Mark Dunne","kitchen refit","Do you fit kitchens bought elsewhere?",4200]];
+let e,sel,n;
+function start(){const d=new Date();d.setDate(d.getDate()+((2-d.getDay()+7)%7));d.setHours(21,40,0,0);e=RRS({now:+d,rules:{firm:"Maple Row Kitchens",owner:"Dan"}});sel=null;n=0;enquiry()}
+const day=(t,o)=>new Date(t).toLocaleDateString("en-GB",o||{weekday:"short",day:"numeric",month:"short"});
+function sample(){const s=SAMPLE[n%SAMPLE.length],o={name:s[0],job:s[1],text:s[2],phone:"p"+n,amount:s[3]};if(n>=SAMPLE.length)o.name=s[0].split(" ")[0]+" "+"ABCDEFGH"[n%8]+".";n++;return o}
+function enquiry(){const h=new Date(e.S.now).getHours();if(h<18){const t=new Date(e.S.now);t.setHours(21,40,0,0);e.skip(t-e.S.now)}const o=sample(),p=e.enquiry(o);p.amount=o.amount;sel=p.id;draw("It's "+e.clock(e.S.now)+" and "+p.name+" has filled in the website form. The reply went straight away.")}
+function missed(){const h=new Date(e.S.now).getHours();if(h>=18||h<8){const t=new Date(e.S.now);if(h>=18)t.setDate(t.getDate()+1);if(t.getDay()===0)t.setDate(t.getDate()+1);t.setHours(11,15,0,0);e.skip(t-e.S.now)}const o=sample(),p=e.missed({phone:o.phone});p.amount=o.amount;p.hidden=o;sel=p.id;draw("Dan was on a job and missed a call. The caller got a text instead of voicemail.")}
+function draw(hint){const S=e.S,p=e.person(sel),stop=p.stopped,q=[...S.quotes].reverse().find(x=>x.pid===p.id);if(hint!==undefined)$("hint").textContent=hint;
+$("clock").textContent=day(S.now,{weekday:"long",day:"numeric",month:"long"})+", "+e.clock(S.now);$("pname").textContent=p.name;
+$("msgs").innerHTML=S.msgs.filter(m=>m.pid===p.id).map(m=>m.dir==="call"||m.dir==="quote"?`<div class="sys">${esc(m.text)}<br>${day(m.t)}, ${e.clock(m.t)}</div>`:`<div class="m ${m.dir}">${esc(m.text)}<small>${m.via?esc(m.via)+", ":""}${day(m.t)}, ${e.clock(m.t)}</small></div>`).join("");$("msgs").scrollTop=1e6;
+const visit=S.visits.some(v=>v.pid===p.id&&v.status==="booked"),ch=stop?[]:q&&q.status==="open"?["Yes, go ahead","Not yet, maybe next month","We've gone with someone else","Does that include tiling?","STOP"]:visit?["CHANGE","What should I get ready?","STOP"]:p.hidden?["It's "+p.hidden.name+", I need a quote","STOP"]:["About 4 by 3 metres, this spring","How long does it take?","STOP"];
+$("chips").innerHTML=ch.map(c=>`<button type="button">${esc(c)}</button>`).join("");$("say").disabled=stop;$("say").placeholder=stop?"This customer opted out":"Reply as the customer";
+$("quote").disabled=stop||S.quotes.some(x=>x.pid===p.id&&x.status==="open");$("visit").disabled=stop||visit;
+$("people").innerHTML=S.people.map(x=>`<button data-p="${x.id}" aria-pressed="${x.id===sel}">${esc(x.name)}<small>${esc(x.stage)}</small></button>`).join("");
+const T=S.tasks.filter(t=>!t.done).slice(-5).reverse();$("tasks").innerHTML=T.length?T.map(t=>`<label class="row"><input type="checkbox" data-t="${t.id}"><div>${esc(t.text)}<br><small>${day(t.t)}, ${e.clock(t.t)}</small></div></label>`).join(""):'<p class="mut">Nothing waiting. The system only asks when it needs a person.</p>';
+tape(p,q);const r=e.report();$("figs").innerHTML=[["Enquiries answered",r.answered+" of "+r.enquiries],["Missed calls texted back",r.textedBack],["Quote follow-ups sent",r.followUps],["Customer replies",r.replies],["Want to go ahead",r.ahead],["Visits booked",r.visits],["Chose not to",r.lost],["Failed messages",r.failures]].map(x=>`<div><span class="num">${x[1]}</span>${x[0]}</div>`).join("");
+$("log").innerHTML=[...S.log].reverse().slice(0,60).map(l=>`<div class="row"><small>${day(l.t,{day:"numeric",month:"short"})}, ${e.clock(l.t)}</small><div>${esc(l.text)}</div></div>`).join("");
+$("pause").setAttribute("aria-pressed",S.paused);$("pause").textContent=S.paused?"Paused. Press to restart":"Pause everything";$("down").setAttribute("aria-pressed",S.down);$("down").textContent=S.down?"Text service is down. Fix it":"Text service down"}
+function tape(p,q){const X=d=>4+d/13*92;let h="";for(let d=0;d<=13;d++)h+=`<i style="left:${X(d)}%;height:${d%2?10:16}px"></i>`+(d%2?"":`<b style="left:${X(d)}%">${d}</b>`);
+if(!q){$("th").textContent="Quote follow-up";$("tt").textContent="Press “Send a quote” and the follow-ups for "+p.name+" appear here, measured in days.";$("tape").innerHTML=h;$("tape").setAttribute("aria-label","Empty 13-day timeline");return}
+const now=(e.S.now-q.t)/DAY,words={open:"Still open. Follow-ups stop the moment they reply.",accepted:p.name+" said yes, so the rest were cancelled.",lost:"Closed: "+q.why+". No more messages.",waiting:"They asked for more time, so it stopped and told Dan.",talking:"They asked something, so a person takes over.",stopped:"They opted out, so everything stopped."};
+$("th").textContent="£"+q.amount.toLocaleString("en-GB")+" quote for "+p.name;$("tt").textContent=q.status==="open"&&q.sent>=q.due.length?"Three polite follow-ups and that's it. It never nags.":words[q.status];
+q.due.forEach((t,i)=>{const d=(t-q.t)/DAY,c=i<q.sent?"":q.status==="open"?"plan":"off";h+=`<span class="${c}" style="left:${Math.min(Math.max(X(d),12),88)}%">${i<q.sent?"Sent":q.status==="open"?"Planned":"Cancelled"}</span>`});if(now<=13)h+=`<u style="left:${X(now)}%"></u>`;
+$("tape").innerHTML=h;$("tape").setAttribute("aria-label",q.sent+" of "+q.due.length+" follow-ups sent, "+q.status)}
+$("enq").onclick=enquiry;$("miss").onclick=missed;
+$("quote").onclick=()=>{const p=e.person(sel);e.quote(p.id,p.amount||5000);draw("Quote sent to "+p.name+". Now press “Next day” a few times and say nothing.");$("tape").scrollIntoView({block:"nearest",behavior:"smooth"})};
+$("visit").onclick=()=>{const p=e.person(sel),s=e.slots();if(s.length)e.book(p.id,s[0]);draw("Booked into the first free slot. A reminder goes out the evening before.")};
+$("hour").onclick=()=>{e.skip(H);draw("")};$("day").onclick=()=>{const b=e.S.msgs.length;e.skip(DAY);draw(e.S.msgs.length>b?"A message went out by itself.":"")};
+function say(t){t=t.trim();if(!t)return;const p=e.person(sel);if(p.hidden&&/^it's/i.test(t)){p.name=p.hidden.name;p.job=p.hidden.job;p.hidden=null}const c=e.reply(p.id,t);draw({stop:"Opt-out respected at once, everywhere.",yes:"That's a yes. The system stops and hands it to Dan.",no:"Closed politely, with the reason recorded.",later:"It stops chasing and reminds Dan to agree a date.",change:"Dan is asked to rebook.",ask:"A real question goes to a person, not a robot."}[c])}
+$("chips").onclick=v=>{if(v.target.tagName==="BUTTON")say(v.target.textContent)};$("f").onsubmit=v=>{v.preventDefault();const t=$("say").value;$("say").value="";say(t)};
+$("people").onclick=v=>{const b=v.target.closest("[data-p]");if(b){sel=b.dataset.p;draw("")}};$("tasks").onchange=v=>{e.done(v.target.dataset.t);setTimeout(()=>draw(),250)};
+$("pause").onclick=()=>{e.pause(!e.S.paused);draw(e.S.paused?"Paused. Nothing will be sent until you restart it.":"Running again.")};$("down").onclick=()=>{e.outage(!e.S.down);draw(e.S.down?"Now send an enquiry, then move an hour on.":"Text service is back.")};$("reset").onclick=start;
+start()}
+</script><script src="/assets/stats.js" defer></script></body></html>
