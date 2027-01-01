@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index, follow">
-<title>Dessert &amp; Brew | Waffles, Gelato &amp; Kunafa till 11:30pm | Thornton Heath</title>
+<title>Dessert Shop in Thornton Heath, Open Late | Dessert &amp; Brew</title>
 <meta name="description" content="Fresh waffles, Italian gelato, sundaes, pistachio kunafa desserts, shakes and coffee on London Road, Thornton Heath. Open every day 12pm to 11:30pm.">
 <link rel="canonical" href="https://dessertandbrew.com/">
 <meta name="theme-color" content="#0B4D32">
@@ -15,20 +15,23 @@
 <meta property="og:title" content="Dessert & Brew, Thornton Heath">
 <meta property="og:description" content="Waffles, gelato, sundaes and pistachio kunafa. Open every day till 11:30pm.">
 <meta property="og:image" content="https://hszxsjsofmerwhebyixi.supabase.co/storage/v1/object/public/demos/dessert-brew/waffle-kunafa.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B4D32'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='34' font-weight='700' text-anchor='middle' fill='%23FF4FA8'%3E%26amp;%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://hszxsjsofmerwhebyixi.supabase.co">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;500;600;700;800&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"IceCreamShop","@id":"https://dessertandbrew.com/#shop","url":"https://dessertandbrew.com/","name":"Dessert & Brew","priceRange":"£","servesCuisine":["Desserts","Waffles","Gelato","Coffee"],
+{"@context":"https://schema.org","@type":["IceCreamShop","CafeOrCoffeeShop"],"@id":"https://dessertandbrew.com/#shop","url":"https://dessertandbrew.com/","name":"Dessert & Brew","priceRange":"£","servesCuisine":["Desserts","Waffles","Gelato","Coffee"],
 "address":{"@type":"PostalAddress","streetAddress":"918 London Road","addressLocality":"Thornton Heath","postalCode":"CR7 7PE","addressCountry":"GB"},
 "geo":{"@type":"GeoCoordinates","latitude":51.3973464,"longitude":-0.1155343},
-"telephone":"+442038599568",
+"telephone":"+447487800086",
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"23:30"}],
 "image":"https://hszxsjsofmerwhebyixi.supabase.co/storage/v1/object/public/demos/dessert-brew/shopfront.jpg",
-"hasMenu":"https://dessertandbrew.com/#menu","acceptsReservations":false}
+"hasMap":"https://www.google.com/maps/search/?api=1&query=Dessert+%26+Brew+918+London+Road+CR7+7PE","hasMenu":"https://dessertandbrew.com/menu/","acceptsReservations":false}
 </script>
 <style>
+@font-face{font-family:Shrikhand;src:url(/assets/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(/assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{
   --green:#0B4D32;--green-2:#0F6440;--deep:#06301F;--pink:#E4007C;--pink-soft:#FFD6EA;--pist:#B8D483;--pist-soft:#EEF5DF;
   --ink:#10241A;--mut:#4F5F56;--paper:#FFFFFF;--line:#E3E9E4;--wash:#F6F8F5;
@@ -113,13 +116,13 @@ h2{font:400 clamp(2.1rem,4.6vw,3.3rem)/1 var(--disp);margin:0 0 14px;color:var(-
 .chips{position:sticky;top:64px;z-index:20;background:var(--paper);display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:18px;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:9px 16px;font:600 .95rem var(--body);cursor:pointer}
-.chip[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .cat-note{background:var(--pink-soft);border-radius:14px;padding:12px 16px;font-size:.95rem;margin:0 0 18px}
 .items{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .it{padding:16px 0;border-bottom:1px solid var(--line)}
-.it h3{font:700 1.08rem/1.3 var(--body);margin:0 0 3px;display:flex;justify-content:space-between;gap:12px}
-.it h3 small{font-weight:600;color:var(--green);white-space:nowrap;font-size:.95rem}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .it h3 small{color:var(--pist)}}
+.it h4{font:700 1.08rem/1.3 var(--body);margin:0 0 3px;display:flex;justify-content:space-between;gap:12px}
+.it h4 small{font-weight:600;color:var(--green);white-space:nowrap;font-size:.95rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .it h4 small{color:var(--pist)}}
 .it p{margin:0;color:var(--mut);font-size:.95rem}
 .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pist-soft);color:var(--green);margin-left:6px;vertical-align:2px}
 @media (max-width:760px){.items{grid-template-columns:1fr}}
@@ -163,6 +166,21 @@ footer a{color:#fff}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 .bar .btn{flex:1;padding:14px 10px}
 @media (max-width:760px){.bar{display:flex}}
+
+.cat-h{font:400 1.7rem/1.1 var(--disp);color:var(--green);margin:34px 0 8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cat-h{color:var(--pist)}}
+.tabs .cat-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cat{scroll-margin-top:140px}.cat[hidden]{display:none}
+.menu-all{margin:22px 0 0}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:26px 0}
+.revs blockquote{margin:0;border-top:4px solid var(--pink);padding-top:18px}
+.revs p{font-size:1.15rem;line-height:1.45;margin:0 0 10px}.revs cite{font-style:normal;color:var(--mut);font-size:.92rem}
+.revcta{margin:0}
+.faq{max-width:760px;margin-top:20px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.08rem;padding:16px 0}
+.faq details p{margin:0 0 18px;color:var(--mut)}
+@media (max-width:880px){.revs{grid-template-columns:1fr;gap:22px}}
 </style>
 </head>
 <body>
@@ -221,9 +239,17 @@ footer a{color:#fff}
     <div><p class="kicker">Menu</p><h2>Something sweet for everyone</h2>
     <p class="sub">From a single scoop to a loaded waffle for sharing. Tap a category to jump straight to it.</p></div>
   </div>
-  <div class="chips" role="tablist" aria-label="Menu categories" id="chips"></div>
-  <div id="menuBody"></div>
-  <p class="menu-foot">Prices and availability may vary in store. Allergens: our kitchen handles milk, eggs, gluten, nuts and peanuts, so please ask before you order.</p>
+  <div class="chips" aria-label="Menu categories" id="chips"><button class="chip" type="button" aria-pressed="true" data-id="waffles">Waffles</button><button class="chip" type="button" aria-pressed="false" data-id="crepes">Crepes</button><button class="chip" type="button" aria-pressed="false" data-id="kunafa">Pistachio kunafa</button><button class="chip" type="button" aria-pressed="false" data-id="sundaes">Sundaes</button><button class="chip" type="button" aria-pressed="false" data-id="gelato">Gelato &amp; soft serve</button><button class="chip" type="button" aria-pressed="false" data-id="cakes">Cakes &amp; bakes</button><button class="chip" type="button" aria-pressed="false" data-id="shakes">Shakes &amp; cold drinks</button><button class="chip" type="button" aria-pressed="false" data-id="coffee">Coffee &amp; matcha</button></div>
+  <div id="menuBody"><div class="cat" id="m-waffles"><h3 class="cat-h">Waffles</h3><p class="cat-note">Every waffle comes with soft vanilla ice cream, whipped cream, custard or pouring cream. Swap to an M&amp;M’s peanut, M&amp;M’s chocolate or crushed Oreo base.</p><div class="items"><div class="it"><h4><span>Strawberry pistachio kunafa<span class="tag">New</span></span></h4><p>Strawberries, melted chocolate, pistachio and a kunafa glaze</p></div><div class="it"><h4><span>Kinder Bueno<span class="tag">Popular</span></span></h4><p>Kinder Bueno pieces and luxury chocolate sauce</p></div><div class="it"><h4><span>White Bueno</span></h4><p>White Kinder Bueno pieces and white chocolate sauce</p></div><div class="it"><h4><span>Milk &amp; white Bueno</span></h4><p>Both Buenos, with milk and white chocolate sauces</p></div><div class="it"><h4><span>The Biscoff</span></h4><p>Biscoff base, Biscoff sauce, Biscoff crumbs and white chocolate flakes</p></div><div class="it"><h4><span>Oreo Crunch</span></h4><p>Crushed Oreo, white chocolate sauce and white chocolate flakes</p></div><div class="it"><h4><span>Banoffee</span></h4><p>Banana slices and luxury toffee sauce</p></div><div class="it"><h4><span>Strawberry Delight</span></h4><p>Fresh strawberries and strawberry sauce</p></div><div class="it"><h4><span>Strawberry Indulgence</span></h4><p>Strawberries, melted chocolate and milk chocolate flakes</p></div><div class="it"><h4><span>Strawberry Shortcake</span></h4><p>Strawberries, crushed digestives and white chocolate sauce</p></div><div class="it"><h4><span>White Choc Indulgence</span></h4><p>Banana, strawberries, white chocolate sauce and flakes</p></div><div class="it"><h4><span>Milk Choc Indulgence</span></h4><p>Banana, strawberries, milk chocolate sauce and flakes</p></div><div class="it"><h4><span>The Brownie Waffle</span></h4><p>Warm fudge brownie pieces and melted chocolate</p></div><div class="it"><h4><span>The Cake Waffle</span></h4><p>Chocolate cake pieces with milk and white chocolate sauces</p></div><div class="it"><h4><span>Reese's Peanut Butter</span></h4><p>Reese's Pieces and melted chocolate</p></div><div class="it"><h4><span>Choco-Nut Spread</span></h4><p>Chocolate hazelnut spread and mixed nuts</p></div><div class="it"><h4><span>Choc-A-Lot</span></h4><p>Belgian milk and white chocolate flakes, luxury chocolate sauce</p></div></div></div>
+<div class="cat" id="m-crepes"><h3 class="cat-h">Crepes</h3><div class="items"><div class="it"><h4><span>Strawberry chocolate pistachio kunafa<span class="tag">New</span></span></h4><p>Strawberries, melted chocolate, pistachio and kunafa</p></div><div class="it"><h4><span>Kinder Bueno crepe</span></h4><p>Bueno pieces and luxury chocolate sauce</p></div><div class="it"><h4><span>Milk &amp; white Bueno crepe</span></h4><p>Both Buenos with milk and white chocolate sauces</p></div><div class="it"><h4><span>Biscoff crepe</span></h4><p>Biscoff sauce, Biscoff crumbs and white chocolate flakes</p></div><div class="it"><h4><span>Oreo Crunch crepe</span></h4><p>Crushed Oreo and white chocolate sauce</p></div><div class="it"><h4><span>Banoffee crepe</span></h4><p>Banana slices and luxury toffee sauce</p></div><div class="it"><h4><span>Strawberry Delight crepe</span></h4><p>Fresh strawberries and strawberry sauce</p></div><div class="it"><h4><span>Strawberry Indulgence crepe</span></h4><p>Strawberries, melted chocolate and chocolate flakes</p></div><div class="it"><h4><span>White Chocolate Indulgence</span></h4><p>Banana, strawberries and white chocolate</p></div><div class="it"><h4><span>Milk Chocolate crepe</span></h4><p>Banana, strawberries and milk chocolate</p></div><div class="it"><h4><span>Brownie crepe</span></h4><p>Warm fudge brownie pieces and melted chocolate</p></div><div class="it"><h4><span>Choc-a-lot crepe</span></h4><p>Belgian milk and white chocolate flakes</p></div></div></div>
+<div class="cat" id="m-kunafa"><h3 class="cat-h">Pistachio kunafa</h3><p class="cat-note">Our most-asked-for range: crunchy kunafa, pistachio cream and melted chocolate.</p><div class="items"><div class="it"><h4><span>Strawberry pistachio kunafa waffle<span class="tag">Signature</span></span></h4><p>Strawberries, melted chocolate, pistachio and kunafa glaze</p></div><div class="it"><h4><span>Kunafa pistachio brownie</span></h4><p>Pistachio kunafa on a fudgy brownie with pistachio sauce</p></div><div class="it"><h4><span>Dubai chocolate fudge cake</span></h4><p>Chocolate fudge cake, creamy pistachio kunafa, melted chocolate</p></div><div class="it"><h4><span>Strawberry chocolate kunafa</span></h4><p>Strawberries with pistachio kunafa, chocolate and pistachio sauce</p></div><div class="it"><h4><span>Strawberry pistachio kunafa crepe</span></h4><p>A warm crepe with strawberries, chocolate and kunafa</p></div></div></div>
+<div class="cat" id="m-sundaes"><h3 class="cat-h">Sundaes</h3><div class="items"><div class="it"><h4><span>Baklava sundae<span class="tag">Popular</span></span></h4><p>Pistachio gelato, soft vanilla, crushed baklava and pistachio sauce</p></div><div class="it"><h4><span>Hot Fudge</span></h4><p>Warm fudge cake, chocolate gelato, soft vanilla, chocolate sauce</p></div><div class="it"><h4><span>Cookies &amp; Cream</span></h4><p>Cookies and cream gelato with crushed Oreo</p></div><div class="it"><h4><span>Chocolate Bueno</span></h4><p>Bueno hazelnut gelato with Bueno pieces</p></div><div class="it"><h4><span>Hazelnut Choc Deluxe</span></h4><p>Chocolate hazelnut gelato with Ferrero Rocher</p></div><div class="it"><h4><span>Pistachio Nut Delight</span></h4><p>Hazelnut and pistachio gelato, choco-nut sauce</p></div><div class="it"><h4><span>Chocoholic</span></h4><p>Wafer basket of chocolate and caramel gelato with all the extras</p></div><div class="it"><h4><span>Mango Mania</span></h4><p>Alphonso mango sorbet, soft vanilla and mango pieces</p></div><div class="it"><h4><span>Strawberry</span></h4><p>Strawberry gelato, fresh strawberries and cream</p></div><div class="it"><h4><span>Strawberry Cheesecake</span></h4><p>White chocolate and strawberry cheesecake gelato</p></div><div class="it"><h4><span>Bananaberry</span></h4><p>Whole banana, strawberries, soft vanilla and white chocolate</p></div><div class="it"><h4><span>Mint Choc</span></h4><p>Mint choc chip and chocolate gelato with Aero mint</p></div><div class="it"><h4><span>Caramel Choc Bombe</span></h4><p>Chocolate and vanilla gelato under set-hard chocolate</p></div><div class="it"><h4><span>Classic Banana Split</span></h4><p>Banana, soft vanilla, nuts, fudge and toffee sauce</p></div><div class="it"><h4><span>Great Knickerbocker Glory</span></h4><p>Fruit, strawberry and chocolate gelato, cream</p></div><div class="it"><h4><span>Coconut Haven</span></h4><p>Coconut and raspberry ripple gelato, coconut shavings</p></div><div class="it"><h4><span>Bubblelicious</span></h4><p>Bubblegum and strawberry gelato with sugar strands</p></div><div class="it"><h4><span>The Screwball</span></h4><p>Raspberry ripple and cherry gelato. Find the hidden gumball!</p></div></div></div>
+<div class="cat" id="m-gelato"><h3 class="cat-h">Gelato &amp; soft serve</h3><p class="cat-note">Italian gelato by the scoop in a cone or tub, plus soft serve, flurries and a build-your-own dessert.</p><div class="items"><div class="it"><h4><span>Italian gelato</span></h4><p>Pistachio, Bueno, hazelnut, Oreo, mango sorbet, mint choc chip, strawberry cheesecake, coconut, chunky chocolate, blue bubblegum and more</p></div><div class="it"><h4><span>Brownie with salted caramel</span></h4><p>A gelato special</p></div><div class="it"><h4><span>Soft serve cone</span></h4><p>Classic swirl of soft vanilla</p></div><div class="it"><h4><span>Flurries</span></h4><p>Soft vanilla mixed with Oreo, Biscoff, Ferrero Rocher or rainbow strawberry</p></div><div class="it"><h4><span>Create your own dessert</span></h4><p>Pick your base, sauces and toppings</p></div><div class="it"><h4><span>Kids soft serve</span></h4><p>Little cups with sprinkles</p></div></div></div>
+<div class="cat" id="m-cakes"><h3 class="cat-h">Cakes &amp; bakes</h3><div class="items"><div class="it"><h4><span>Cheesecakes</span></h4><p>Pistachio, Lotus Biscoff, New York vanilla (gluten-free base), strawberry, banoffee, chocolate</p></div><div class="it"><h4><span>Cake slices</span></h4><p>Red velvet, carrot cake, triple chocolate fudge, Oreo cookie bash</p></div><div class="it"><h4><span>Brownies</span></h4><p>Fudge, Oreo, Biscoff, Bueno or pistachio</p></div><div class="it"><h4><span>Hot cookie dough<span class="tag">Warm</span></span></h4><p>Ferrero, banoffee or Reese’s, with soft vanilla and cream or custard</p></div><div class="it"><h4><span>Baklava</span></h4><p>Freshly made pistachio baklava with soft vanilla ice cream</p></div><div class="it"><h4><span>Strawberry chocolate cups</span></h4><p>Fresh strawberries under milk, white or pistachio chocolate</p></div><div class="it"><h4><span>Sponge cakes</span></h4><p>Banana or coconut</p></div></div></div>
+<div class="cat" id="m-shakes"><h3 class="cat-h">Shakes &amp; cold drinks</h3><div class="items"><div class="it"><h4><span>VIP shakes<span class="tag">Popular</span></span></h4><p>Our biggest shakes, finished with whipped cream</p></div><div class="it"><h4><span>Chocolate bar shakes</span></h4><p>Blended with your favourite chocolate bar</p></div><div class="it"><h4><span>Premium shakes</span></h4><p>Thick, gelato-based shakes</p></div><div class="it"><h4><span>Classic milkshakes</span></h4><p>Strawberry, chocolate or vanilla</p></div><div class="it"><h4><span>Frappes</span></h4><p>Chocolate or caramel coffee frappe with cream</p></div><div class="it"><h4><span>Fruit smoothies</span></h4><p>Strawberry Kiss, Bananaberry, Pineapple Sunset, Mango Dream</p></div><div class="it"><h4><span>Soft drinks</span></h4><p>Cans, water and Appletiser</p></div></div></div>
+<div class="cat" id="m-coffee"><h3 class="cat-h">Coffee &amp; matcha</h3><div class="items"><div class="it"><h4><span>Iced matcha lattes<span class="tag">New</span></span></h4><p>Classic, pistachio, vanilla, caramel, hazelnut, blueberry, cherry or passion fruit</p></div><div class="it"><h4><span>Iced lattes</span></h4><p>Original, vanilla or caramel</p></div><div class="it"><h4><span>Hot coffee</span></h4><p>Latte, cappuccino, flat white, Americano, espresso</p></div><div class="it"><h4><span>Hot chocolate</span></h4><p>Rich and creamy</p></div><div class="it"><h4><span>Tea</span></h4><p>A proper brew</p></div></div></div></div>
+  <p class="menu-foot">Availability may vary in store. Allergens: our kitchen handles milk, eggs, gluten, nuts and peanuts, so please ask before you order.</p>
+  <p class="menu-all"><a class="btn line" href="/menu/">See the full menu on one page</a></p>
 </div></section>
 
 <section class="s" id="gallery" style="padding-top:0"><div class="wrap">
@@ -240,7 +266,13 @@ footer a{color:#fff}
   </div>
 </div></section>
 
-<section id="order"><div class="wrap">
+<section class="s" id="reviews" style="padding-bottom:0"><div class="wrap">
+  <h2>What customers say</h2>
+  <div class="revs"><blockquote><p>“Great waffles! And tiramisu was also delicious.”</p><cite>Lia, Google review</cite></blockquote><blockquote><p>“Very good milkshakes and waffles, and the member of staff was extremely polite.”</p><cite>Mustafa, Google review</cite></blockquote><blockquote><p>“This is a really nice place to take your family out after a meal.”</p><cite>Raheem, Google review</cite></blockquote></div>
+  <p class="revcta"><a class="btn line" href="https://g.page/r/CUK0Dp79V5XwEAE/review" target="_blank" rel="noopener">Leave us a Google review</a></p>
+</div></section>
+
+<section class="s" id="order" style="padding-bottom:0"><div class="wrap">
   <div class="order">
     <div>
       <p class="kicker" style="color:#FFB3D6">Order</p>
@@ -267,11 +299,15 @@ footer a{color:#fff}
       <h3>Opening hours</h3>
       <table class="hours" id="hours"></table>
       <h3>Call us</h3>
-      <p><a href="tel:+442038599568">020 3859 9568</a></p>
-      <div class="cta"><a class="btn pink" href="https://www.google.com/maps/dir/?api=1&destination=Dessert%20%26%20Brew%2C%20918%20London%20Road%2C%20Thornton%20Heath%20CR7%207PE" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="tel:+442038599568">Call</a></div>
+      <p><a href="tel:+447487800086">07487 800086</a></p>
+      <div class="cta"><a class="btn pink" href="https://www.google.com/maps/dir/?api=1&destination=Dessert%20%26%20Brew%2C%20918%20London%20Road%2C%20Thornton%20Heath%20CR7%207PE" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="tel:+447487800086">Call</a></div>
     </div>
     <div class="map"><iframe title="Map showing Dessert & Brew, 918 London Road, Thornton Heath" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dessert%20%26%20Brew%2C%20918%20London%20Road%2C%20Thornton%20Heath%20CR7%207PE&z=16&output=embed"></iframe></div>
   </div>
+</div></section>
+<section class="s" id="questions" style="padding-top:0"><div class="wrap">
+  <h2>Good to know</h2>
+  <div class="faq"><details><summary>How late are you open?</summary><p>We open at 12pm and close at 11:30pm, seven days a week.</p></details><details><summary>Do you sell Dubai chocolate and kunafa desserts?</summary><p>Yes. Our signature range is pistachio kunafa with melted chocolate, on waffles, crepes, brownies, chocolate fudge cake and strawberry cups.</p></details><details><summary>Can I sit in?</summary><p>Yes. There are seats inside and tables out front, or you can take away.</p></details><details><summary>Do you deliver?</summary><p>Yes, through Just Eat and Uber Eats. If anything goes wrong with an order, call us on <a href="tel:+447487800086">07487 800086</a> so we can look into it.</p></details><details><summary>Where are you?</summary><p>918 London Road, Thornton Heath, CR7 7PE. We are on the A23 near Lidl, between Thornton Heath and Norbury.</p></details><details><summary>I have an allergy. What should I do?</summary><p>Please speak to us before you order. Our kitchen handles milk, eggs, gluten, nuts and peanuts, so we cannot promise any dessert is free from them.</p></details></div>
 </div></section>
 </main>
 
@@ -280,105 +316,13 @@ footer a{color:#fff}
   <span>Website by <a href="https://pictoflexlabs.co.uk">Pictoflex Labs</a></span>
 </div></footer>
 
-<div class="bar"><a class="btn line" href="tel:+442038599568">Call</a><a class="btn pink" href="#order">Order now</a></div>
+<div class="bar"><a class="btn line" href="tel:+447487800086">Call</a><a class="btn pink" href="#order">Order now</a></div>
 
 <script>
 (function(){
-const M=[
- {id:'waffles',name:'Waffles',note:'Every waffle comes with soft vanilla ice cream, whipped cream, custard or pouring cream. Swap to an M&M’s peanut, M&M’s chocolate or crushed Oreo base.',items:[
-  ['Strawberry pistachio kunafa','Strawberries, melted chocolate, pistachio and a kunafa glaze','New'],
-  ['Kinder Bueno','Kinder Bueno pieces and luxury chocolate sauce','Popular'],
-  ['White Bueno','White Kinder Bueno pieces and white chocolate sauce'],
-  ['Milk & white Bueno','Both Buenos, with milk and white chocolate sauces'],
-  ['The Biscoff','Biscoff base, Biscoff sauce, Biscoff crumbs and white chocolate flakes'],
-  ['Oreo Crunch','Crushed Oreo, white chocolate sauce and white chocolate flakes'],
-  ['Banoffee','Banana slices and luxury toffee sauce'],
-  ['Strawberry Delight','Fresh strawberries and strawberry sauce'],
-  ['Strawberry Indulgence','Strawberries, melted chocolate and milk chocolate flakes'],
-  ['Strawberry Shortcake','Strawberries, crushed digestives and white chocolate sauce'],
-  ['White Choc Indulgence','Banana, strawberries, white chocolate sauce and flakes'],
-  ['Milk Choc Indulgence','Banana, strawberries, milk chocolate sauce and flakes'],
-  ['The Brownie Waffle','Warm fudge brownie pieces and melted chocolate'],
-  ['The Cake Waffle','Chocolate cake pieces with milk and white chocolate sauces'],
-  ["Reese's Peanut Butter","Reese's Pieces and melted chocolate"],
-  ['Choco-Nut Spread','Chocolate hazelnut spread and mixed nuts'],
-  ['Choc-A-Lot','Belgian milk and white chocolate flakes, luxury chocolate sauce']]},
- {id:'crepes',name:'Crepes',items:[
-  ['Strawberry chocolate pistachio kunafa','Strawberries, melted chocolate, pistachio and kunafa','New'],
-  ['Kinder Bueno crepe','Bueno pieces and luxury chocolate sauce'],
-  ['Milk & white Bueno crepe','Both Buenos with milk and white chocolate sauces'],
-  ['Biscoff crepe','Biscoff sauce, Biscoff crumbs and white chocolate flakes'],
-  ['Oreo Crunch crepe','Crushed Oreo and white chocolate sauce'],
-  ['Banoffee crepe','Banana slices and luxury toffee sauce'],
-  ['Strawberry Delight crepe','Fresh strawberries and strawberry sauce'],
-  ['Strawberry Indulgence crepe','Strawberries, melted chocolate and chocolate flakes'],
-  ['White Chocolate Indulgence','Banana, strawberries and white chocolate'],
-  ['Milk Chocolate crepe','Banana, strawberries and milk chocolate'],
-  ['Brownie crepe','Warm fudge brownie pieces and melted chocolate'],
-  ['Choc-a-lot crepe','Belgian milk and white chocolate flakes']]},
- {id:'kunafa',name:'Pistachio kunafa',note:'Our most-asked-for range: crunchy kunafa, pistachio cream and melted chocolate.',items:[
-  ['Strawberry pistachio kunafa waffle','Strawberries, melted chocolate, pistachio and kunafa glaze','Signature'],
-  ['Kunafa pistachio brownie','Pistachio kunafa on a fudgy brownie with pistachio sauce'],
-  ['Dubai chocolate fudge cake','Chocolate fudge cake, creamy pistachio kunafa, melted chocolate'],
-  ['Strawberry chocolate kunafa','Strawberries with pistachio kunafa, chocolate and pistachio sauce'],
-  ['Strawberry pistachio kunafa crepe','A warm crepe with strawberries, chocolate and kunafa']]},
- {id:'sundaes',name:'Sundaes',items:[
-  ['Baklava sundae','Pistachio gelato, soft vanilla, crushed baklava and pistachio sauce','Popular'],
-  ['Hot Fudge','Warm fudge cake, chocolate gelato, soft vanilla, chocolate sauce'],
-  ['Cookies & Cream','Cookies and cream gelato with crushed Oreo'],
-  ['Chocolate Bueno','Bueno hazelnut gelato with Bueno pieces'],
-  ['Hazelnut Choc Deluxe','Chocolate hazelnut gelato with Ferrero Rocher'],
-  ['Pistachio Nut Delight','Hazelnut and pistachio gelato, choco-nut sauce'],
-  ['Chocoholic','Wafer basket of chocolate and caramel gelato with all the extras'],
-  ['Mango Mania','Alphonso mango sorbet, soft vanilla and mango pieces'],
-  ['Strawberry','Strawberry gelato, fresh strawberries and cream'],
-  ['Strawberry Cheesecake','White chocolate and strawberry cheesecake gelato'],
-  ['Bananaberry','Whole banana, strawberries, soft vanilla and white chocolate'],
-  ['Mint Choc','Mint choc chip and chocolate gelato with Aero mint'],
-  ['Caramel Choc Bombe','Chocolate and vanilla gelato under set-hard chocolate'],
-  ['Classic Banana Split','Banana, soft vanilla, nuts, fudge and toffee sauce'],
-  ['Great Knickerbocker Glory','Fruit, strawberry and chocolate gelato, cream'],
-  ['Coconut Haven','Coconut and raspberry ripple gelato, coconut shavings'],
-  ['Bubblelicious','Bubblegum and strawberry gelato with sugar strands'],
-  ['The Screwball','Raspberry ripple and cherry gelato. Find the hidden gumball!']]},
- {id:'gelato',name:'Gelato & soft serve',note:'Italian gelato by the scoop in a cone or tub, plus soft serve, flurries and a build-your-own dessert.',items:[
-  ['Italian gelato','Pistachio, Bueno, hazelnut, Oreo, mango sorbet, mint choc chip, strawberry cheesecake, coconut, chunky chocolate, blue bubblegum and more'],
-  ['Brownie with salted caramel','A gelato special'],
-  ['Soft serve cone','Classic swirl of soft vanilla'],
-  ['Flurries','Soft vanilla mixed with Oreo, Biscoff, Ferrero Rocher or rainbow strawberry'],
-  ['Create your own dessert','Pick your base, sauces and toppings'],
-  ['Kids soft serve','Little cups with sprinkles']]},
- {id:'cakes',name:'Cakes & bakes',items:[
-  ['Cheesecakes','Pistachio, Lotus Biscoff, New York vanilla (gluten-free base), strawberry, banoffee, chocolate'],
-  ['Cake slices','Red velvet, carrot cake, triple chocolate fudge, Oreo cookie bash'],
-  ['Brownies','Fudge, Oreo, Biscoff, Bueno or pistachio'],
-  ['Hot cookie dough','Ferrero, banoffee or Reese’s, with soft vanilla and cream or custard','Warm'],
-  ['Baklava','Freshly made pistachio baklava with soft vanilla ice cream'],
-  ['Strawberry chocolate cups','Fresh strawberries under milk, white or pistachio chocolate'],
-  ['Sponge cakes','Banana or coconut']]},
- {id:'shakes',name:'Shakes & cold drinks',items:[
-  ['VIP shakes','Our biggest shakes, finished with whipped cream','Popular'],
-  ['Chocolate bar shakes','Blended with your favourite chocolate bar'],
-  ['Premium shakes','Thick, gelato-based shakes'],
-  ['Classic milkshakes','Strawberry, chocolate or vanilla'],
-  ['Frappes','Chocolate or caramel coffee frappe with cream'],
-  ['Fruit smoothies','Strawberry Kiss, Bananaberry, Pineapple Sunset, Mango Dream'],
-  ['Soft drinks','Cans, water and Appletiser']]},
- {id:'coffee',name:'Coffee & matcha',items:[
-  ['Iced matcha lattes','Classic, pistachio, vanilla, caramel, hazelnut, blueberry, cherry or passion fruit','New'],
-  ['Iced lattes','Original, vanilla or caramel'],
-  ['Hot coffee','Latte, cappuccino, flat white, Americano, espresso'],
-  ['Hot chocolate','Rich and creamy'],
-  ['Tea','A proper brew']]}
-];
-const chips=document.getElementById('chips'),body=document.getElementById('menuBody');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-chips.innerHTML=M.map((c,i)=>`<button class="chip" role="tab" aria-selected="${i===0}" data-id="${c.id}">${esc(c.name)}</button>`).join('');
-function show(id){
-  const c=M.find(x=>x.id===id)||M[0];
-  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===c.id));
-  body.innerHTML=(c.note?`<p class="cat-note">${esc(c.note)}</p>`:'')+`<div class="items">`+c.items.map(([n,d,t])=>`<div class="it"><h3><span>${esc(n)}${t?`<span class="tag">${esc(t)}</span>`:''}</span></h3><p>${esc(d)}</p></div>`).join('')+`</div>`;
-}
+const chips=document.getElementById('chips'),cats=[...document.querySelectorAll('.cat')];
+document.getElementById('menuBody').classList.add('tabs');
+function show(id){cats.forEach(c=>c.hidden=c.id!=='m-'+id);chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;show(b.dataset.id);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.jump)));
 show('waffles');
